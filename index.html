@@ -31,6 +31,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script>if (!window.THREE) document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/scr' + 'ipt>');</script>
+    <script>if (!window.THREE) document.write('<scr' + 'ipt src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/scr' + 'ipt>');</script>
 
     <style>
         body {
@@ -1080,140 +1082,142 @@
             </div>
 
             <!-- ======================================================================= -->
-            <!-- FINAL: PRODUCT — INTERACTIVE 3D ENCLOSURE MODEL                         -->
+            <!-- FINAL: PRODUCT — INTERACTIVE 3D CAD SHOWCASE & EXPLODED HARDWARE VIEW   -->
             <!-- ======================================================================= -->
             <div id="final-product-section"
-                class="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-lg p-5 sm:p-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                class="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-lg p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span
+                            class="inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-slate-900 dark:border-white text-xs font-extrabold">2</span>
+                        <span class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">
+                            Final: Product &mdash; Interactive 3D Hardware &amp; Exploded Assembly
+                        </span>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-400/35 mono">REALISTIC 3D CAD</span>
+                    </div>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 mono">Drag to orbit &bull; Scroll buttons to zoom &bull; Slide to explode</span>
+                </div>
 
-                    <!-- LEFT (7 Cols): Interactive 3D Enclosure Viewport -->
-                    <div class="lg:col-span-7 flex flex-col space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span
-                                    class="inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-slate-900 dark:border-white text-xs font-extrabold">2</span>
-                                <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">
-                                    Final: Product &mdash; Interactive 3D Prototype
-                                </span>
-                                <span
-                                    class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-400/30 mono">3D
-                                    MODEL</span>
-                            </div>
-                            <span class="text-[11px] text-slate-500 dark:text-slate-400 mono">Drag to rotate
-                                360&deg;</span>
+                <!-- Full-Width Cyber-Grid 3D Showcase Stage (Matching Reference Image #4) -->
+                <div id="p3d-stage"
+                    class="relative h-[500px] sm:h-[560px] rounded-2xl bg-[#050a14] border border-slate-800 overflow-hidden cursor-grab active:cursor-grabbing select-none shadow-inner">
+                    <!-- Subtle Cyber Blueprint Grid Background + Nodes -->
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-55"
+                        style="background-image: linear-gradient(to right, rgba(56,189,248,0.09) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.09) 1px, transparent 1px); background-size: 64px 64px;">
+                    </div>
+                    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_55%,rgba(14,165,233,0.10),transparent_80%)]"></div>
+
+                    <!-- Top-Left Floating HUD Bar (Row 1: Modes | Row 2: Component Focus + Zoom) -->
+                    <div class="absolute top-3.5 left-3.5 right-3.5 z-20 flex flex-col gap-2 pointer-events-none">
+                        <div class="flex flex-wrap items-center gap-1.5 pointer-events-auto">
+                            <button id="p3d-spin-btn" type="button"
+                                class="px-3 py-1.5 rounded-lg border border-emerald-400/60 bg-emerald-500/20 text-emerald-300 text-xs font-bold backdrop-blur-md hover:bg-emerald-500/30 transition">
+                                &#x1F504; 360&deg; Spin
+                            </button>
+                            <button id="p3d-sweep-btn" type="button"
+                                class="px-3 py-1.5 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-200 text-xs font-bold backdrop-blur-md hover:border-slate-500 transition">
+                                &#x1FA90; Orbital Sweep
+                            </button>
+                            <button id="p3d-explode-btn" type="button"
+                                class="px-3 py-1.5 rounded-lg border border-sky-400/70 bg-sky-500/20 text-sky-300 text-xs font-bold backdrop-blur-md hover:bg-sky-500/30 transition">
+                                &#x1F9F2; Explode Model
+                            </button>
+                            <button id="p3d-build-btn" type="button"
+                                class="px-3 py-1.5 rounded-lg border border-slate-700/90 bg-slate-900/85 text-amber-300 text-xs font-bold backdrop-blur-md hover:border-amber-400/60 transition">
+                                &#x2699;&#xFE0F; Animate Build
+                            </button>
+                            <button id="p3d-xray-btn" type="button"
+                                class="px-3 py-1.5 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-200 text-xs font-bold backdrop-blur-md hover:border-purple-400/60 transition">
+                                &#x1F47B; Translucent Shell
+                            </button>
                         </div>
 
-                        <div id="p3d-stage"
-                            class="relative h-[390px] rounded-2xl bg-gradient-to-b from-slate-100 via-slate-200/80 to-slate-300/80 dark:from-[#0a1120] dark:via-[#0d1729] dark:to-[#070b14] border border-slate-300/80 dark:border-slate-800 overflow-hidden cursor-grab active:cursor-grabbing select-none">
-                            <!-- Ambient Floor Underglow Reflection -->
-                            <div id="p3d-floor-glow"
-                                class="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-9 w-56 h-8 rounded-full bg-sky-400/35 blur-xl transition-colors duration-300">
-                            </div>
-                            <!-- True WebGL 3D Enclosure Canvas -->
-                            <canvas id="p3d-canvas" class="relative z-10 w-full h-full block"></canvas>
-                            <div id="p3d-fallback"
-                                class="hidden absolute inset-0 z-20 flex items-center justify-center p-6 text-center text-xs text-slate-500 mono">
-                                WebGL 3D renderer unavailable — check browser WebGL support or internet access for
-                                Three.js.
-                            </div>
-                        </div>
-
-                        <!-- 3D Camera & Exploded Assembly Controls -->
-                        <div class="space-y-2.5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-                                    <button type="button" data-cam="-8,-22"
-                                        class="p3d-cam px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 transition">3/4
-                                        Hero</button>
-                                    <button type="button" data-cam="0,0"
-                                        class="p3d-cam px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Front</button>
-                                    <button type="button" data-cam="-6,-82"
-                                        class="p3d-cam px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Side
-                                        Vents</button>
-                                    <button type="button" data-cam="-42,-16"
-                                        class="p3d-cam px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Top
-                                        Sensors</button>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <button id="p3d-explode-btn" type="button"
-                                        class="px-3 py-1.5 rounded-lg border border-sky-500/50 bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold hover:bg-sky-500/25 transition">
-                                        Exploded View: OFF
-                                    </button>
-                                    <button id="p3d-build-btn" type="button"
-                                        class="px-3 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-500/25 transition">
-                                        Animate Build
-                                    </button>
-                                    <button id="p3d-spin-btn" type="button"
-                                        class="px-3 py-1.5 rounded-lg border border-emerald-500/60 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-500/30 transition">
-                                        Auto-Orbit: ON
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Smooth Assembly / Explode Scrubber -->
-                            <div
-                                class="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 text-[11px] font-bold">
-                                <span class="text-slate-600 dark:text-slate-300 mono shrink-0">Assembly Layer
-                                    Split</span>
-                                <input id="p3d-explode-slider" type="range" min="0" max="100" value="0"
-                                    class="flex-1 accent-sky-500 cursor-pointer">
-                                <span id="p3d-explode-pct"
-                                    class="w-10 text-right text-sky-600 dark:text-sky-400 mono">0%</span>
-                            </div>
+                        <div class="flex flex-wrap items-center gap-1.5 pointer-events-auto text-[11px] font-bold">
+                            <button type="button" data-focus="full"
+                                class="p3d-cam px-2.5 py-1 rounded-lg border border-sky-400 bg-sky-500/25 text-sky-200 backdrop-blur-md transition">
+                                Full Product
+                            </button>
+                            <button type="button" data-focus="esp32"
+                                class="p3d-cam px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-300 hover:text-white hover:border-slate-500 backdrop-blur-md transition">
+                                &#x1F50D; ESP32-WROOM-32UE
+                            </button>
+                            <button type="button" data-focus="dht22"
+                                class="p3d-cam px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-300 hover:text-white hover:border-slate-500 backdrop-blur-md transition">
+                                &#x1F50D; DHT22 (AM2302)
+                            </button>
+                            <button type="button" data-focus="mq135"
+                                class="p3d-cam px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-300 hover:text-white hover:border-slate-500 backdrop-blur-md transition">
+                                &#x1F50D; MQ-135 Gas
+                            </button>
+                            <button type="button" data-focus="oled"
+                                class="p3d-cam px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-300 hover:text-white hover:border-slate-500 backdrop-blur-md transition">
+                                &#x1F50D; OLED &amp; Buzzer
+                            </button>
+                            <button type="button" data-focus="top"
+                                class="p3d-cam px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-300 hover:text-white hover:border-slate-500 backdrop-blur-md transition">
+                                Top Face
+                            </button>
+                            <button id="p3d-zoom-in" type="button" title="Zoom In"
+                                class="px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-sky-300 hover:border-sky-400 backdrop-blur-md mono transition">+</button>
+                            <button id="p3d-zoom-out" type="button" title="Zoom Out"
+                                class="px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-sky-300 hover:border-sky-400 backdrop-blur-md mono transition">&minus;</button>
+                            <button id="p3d-reset-btn" type="button"
+                                class="px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-200 hover:border-slate-500 backdrop-blur-md transition">Reset</button>
                         </div>
                     </div>
 
-                    <!-- RIGHT (5 Cols): Enclosure Breakdown & Live Telemetry Sync -->
-                    <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
-                        <div class="space-y-1.5">
-                            <p
-                                class="text-[11px] font-bold uppercase tracking-widest text-sky-500 dark:text-sky-400 mono">
-                                Hardware Enclosure Spec</p>
-                            <h2 class="text-xl font-extrabold">Compact Brushed-Aluminum Field Unit</h2>
-                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Production enclosure housing the custom ESP32 PCB internally while exposing both
-                                environmental probes at the top and the crisp live status OLED on the brushed front
-                                panel. Click <strong>Exploded View</strong> or <strong>Animate Build</strong> to inspect
-                                internal PCB assembly.
-                            </p>
-                        </div>
+                    <!-- Ambient Floor Underglow Reflection -->
+                    <div id="p3d-floor-glow"
+                        class="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-14 w-64 h-10 rounded-full bg-sky-400/35 blur-2xl transition-colors duration-300">
+                    </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 text-xs">
-                            <div
-                                class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
-                                <div>
-                                    <p class="font-bold">Top-Mounted Probe Array</p>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Direct-airflow cream DHT22
-                                        &amp; steel-mesh MQ-135 sensors</p>
-                                </div>
-                            </div>
-                            <div
-                                class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-teal-400 shrink-0"></span>
-                                <div>
-                                    <p class="font-bold">Internal Custom ESP32 Mainboard</p>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">4-layer SEMS PCB with
-                                        ESP-WROOM-32, brass standoffs, buzzer &amp; sensor sockets</p>
-                                </div>
-                            </div>
-                            <div
-                                class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-                                <div>
-                                    <p class="font-bold">Live Front OLED + Bottom LED Strip</p>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Syncs directly with your
-                                        simulation sliders &amp; threshold alarms</p>
-                                </div>
-                            </div>
-                            <div
-                                class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-                                <div>
-                                    <p class="font-bold">CNC Slotted Thermal Side Vents</p>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Passive heat dissipation
-                                        for the MQ-135 5V heater coil</p>
-                                </div>
-                            </div>
+                    <!-- WebGL / 2D-Fallback 3D Hardware Canvas -->
+                    <canvas id="p3d-canvas" class="relative z-10 w-full h-full block"></canvas>
+                    <div id="p3d-fallback" class="hidden"></div>
+
+                    <!-- Bottom Floating Glass Pills (Exploded View Slider + Live Synced Banner) -->
+                    <div class="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex flex-wrap items-center justify-between gap-2.5 pointer-events-none">
+                        <div class="pointer-events-auto flex items-center gap-3 px-4 py-2 rounded-xl bg-slate-950/88 border border-slate-800/95 backdrop-blur-md text-xs font-bold text-slate-200 shadow-lg min-w-[250px] sm:min-w-[290px]">
+                            <span class="shrink-0 text-slate-300">Exploded View:</span>
+                            <input id="p3d-explode-slider" type="range" min="0" max="100" value="0"
+                                class="flex-1 accent-sky-400 cursor-pointer h-1.5 rounded-lg bg-slate-800">
+                            <span id="p3d-explode-pct" class="w-10 text-right text-sky-400 mono">0%</span>
+                        </div>
+                        <div class="pointer-events-auto px-3.5 py-2 rounded-xl bg-slate-950/88 border border-slate-800/95 backdrop-blur-md text-[11px] text-slate-300 shadow-lg">
+                            &#x1F517; <strong class="text-white">Live Synced:</strong> 3D ESP32-WROOM-32UE LEDs, 128&times;64 OLED, Buzzer &amp; Underglow mirror simulation state
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compact 4-Card Realistic Hardware Spec Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+                        <div>
+                            <p class="font-bold">ESP32-WROOM-32UE (30-Pin)</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Black DevKit with IPEX U.FL, CP2102, EN/Boot &amp; live LEDs</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                        <div>
+                            <p class="font-bold">AM2302 DHT22 (Red PCB)</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">White slotted AOSONG probe on red DAT/VCC/GND breakout</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+                        <div>
+                            <p class="font-bold">MQ-135 Gas (Blue PCB)</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Stainless woven-mesh dome, stamped collar &amp; Bourns trimpot</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                        <div>
+                            <p class="font-bold">3D Jumper Harness + OLED</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Live 128&times;64 SSD1306 display &amp; dynamic color-coded wires</p>
                         </div>
                     </div>
                 </div>
@@ -2619,10 +2623,10 @@
                 if (window.updateProduct3DScreen) window.updateProduct3DScreen(sim.temp, sim.hum, sim.ppm, p3dStatusText, p3dTone);
                 if (p3dGlow) {
                     p3dGlow.className = p3dTone === 'alert'
-                        ? 'pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-9 w-56 h-8 rounded-full bg-red-500/45 blur-xl transition-colors duration-300'
+                        ? 'pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-14 w-64 h-10 rounded-full bg-red-500/45 blur-2xl transition-colors duration-300'
                         : p3dTone === 'caution'
-                            ? 'pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-9 w-56 h-8 rounded-full bg-amber-400/35 blur-xl transition-colors duration-300'
-                            : 'pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-9 w-56 h-8 rounded-full bg-sky-400/35 blur-xl transition-colors duration-300';
+                            ? 'pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-14 w-64 h-10 rounded-full bg-amber-400/35 blur-2xl transition-colors duration-300'
+                            : 'pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-14 w-64 h-10 rounded-full bg-sky-400/35 blur-2xl transition-colors duration-300';
                 }
 
                 // Air card color (Green GOOD, Orange MODERATE, Yellow POOR, Red HAZARDOUS)
@@ -3458,52 +3462,346 @@ void loop() {
             })();
 
             // =========================================================================
-            // 13. INTERACTIVE THREE.JS 3D FINAL PRODUCT ENCLOSURE (REAL PHOTO DESIGN)
+            // 13. REALISTIC 3D HARDWARE CAD VIEWER + EXPLODED WIRES + 2D FALLBACK
             // =========================================================================
             (() => {
                 const stage = document.getElementById('p3d-stage');
-                const canvas = document.getElementById('p3d-canvas');
+                let canvas = document.getElementById('p3d-canvas');
                 const spinBtn = document.getElementById('p3d-spin-btn');
-                const fallbackEl = document.getElementById('p3d-fallback');
+                const sweepBtn = document.getElementById('p3d-sweep-btn');
+                const explodeBtn = document.getElementById('p3d-explode-btn');
+                const buildBtn = document.getElementById('p3d-build-btn');
+                const xrayBtn = document.getElementById('p3d-xray-btn');
+                const zoomInBtn = document.getElementById('p3d-zoom-in');
+                const zoomOutBtn = document.getElementById('p3d-zoom-out');
+                const resetBtn = document.getElementById('p3d-reset-btn');
+                const explodeSlider = document.getElementById('p3d-explode-slider');
+                const explodePct = document.getElementById('p3d-explode-pct');
                 if (!stage || !canvas || !spinBtn) return;
-                if (!window.THREE) {
-                    if (fallbackEl) fallbackEl.classList.remove('hidden');
+
+                // Shared Interactive Camera, Mode & Telemetry State (works in WebGL & Software 3D)
+                let rx = 0.16, ry = -0.42;
+                let targetRx = null, targetRy = null;
+                let zoom = 1.0, targetZoom = 1.0;
+                let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
+                let dragging = false, lx = 0, ly = 0;
+                let autoSpin = true, sweepMode = false, sweepClock = 0;
+                let xrayMode = false;
+                let explodeAmt = 0, explodeTarget = 0, buildLoop = false, buildClock = 0;
+                let currentTone = 'normal';
+
+                // Shared live 128x64 OLED texture canvas (rendered via exact simulation renderOledCanvas)
+                const oledCanvas = document.createElement('canvas');
+                oledCanvas.width = 512; oledCanvas.height = 256;
+
+                const BTN_ON_EMERALD = 'px-3 py-1.5 rounded-lg border border-emerald-400 bg-emerald-500/25 text-emerald-200 text-xs font-bold backdrop-blur-md shadow transition';
+                const BTN_ON_CYAN = 'px-3 py-1.5 rounded-lg border border-sky-400 bg-sky-500/28 text-sky-100 text-xs font-bold backdrop-blur-md shadow-[0_0_15px_rgba(56,189,248,0.28)] transition';
+                const BTN_ON_AMBER = 'px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-500/28 text-amber-100 text-xs font-bold backdrop-blur-md shadow transition';
+                const BTN_OFF_DARK = 'px-3 py-1.5 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-200 text-xs font-bold backdrop-blur-md hover:border-slate-500 transition';
+
+                function syncHudUI() {
+                    spinBtn.className = autoSpin ? BTN_ON_EMERALD : BTN_OFF_DARK;
+                    if (sweepBtn) sweepBtn.className = sweepMode ? BTN_ON_CYAN : BTN_OFF_DARK;
+                    if (xrayBtn) xrayBtn.className = xrayMode ? BTN_ON_CYAN : BTN_OFF_DARK;
+                    const pct = Math.round(explodeTarget * 100);
+                    if (explodeSlider && !explodeSlider.matches(':active')) explodeSlider.value = pct;
+                    if (explodePct) explodePct.textContent = `${pct}%`;
+                    if (explodeBtn) {
+                        const open = explodeTarget > 0.15;
+                        explodeBtn.innerHTML = open ? '&#x1F9F2; Assemble Model' : '&#x1F9F2; Explode Model';
+                        explodeBtn.className = open ? BTN_ON_CYAN : BTN_OFF_DARK;
+                    }
+                    if (buildBtn) {
+                        buildBtn.innerHTML = buildLoop ? '&#x23F8;&#xFE0F; Pause Build' : '&#x2699;&#xFE0F; Animate Build';
+                        buildBtn.className = buildLoop ? BTN_ON_AMBER : BTN_OFF_DARK;
+                    }
+                }
+                syncHudUI();
+
+                // Pointer Orbit Controls
+                stage.addEventListener('pointerdown', e => {
+                    if (e.target.closest('button, input')) return;
+                    dragging = true; lx = e.clientX; ly = e.clientY;
+                    targetRx = targetRy = null;
+                    stage.setPointerCapture(e.pointerId);
+                });
+                stage.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    ry += (e.clientX - lx) * 0.011;
+                    rx = clamp(rx + (e.clientY - ly) * 0.008, -0.75, 1.15);
+                    lx = e.clientX; ly = e.clientY;
+                });
+                stage.addEventListener('pointerup', () => { dragging = false; });
+                stage.addEventListener('pointercancel', () => { dragging = false; });
+
+                // Mode Buttons
+                spinBtn.addEventListener('click', () => {
+                    autoSpin = !autoSpin;
+                    if (autoSpin) sweepMode = false;
+                    targetRx = targetRy = null;
+                    syncHudUI();
+                });
+                if (sweepBtn) {
+                    sweepBtn.addEventListener('click', () => {
+                        sweepMode = !sweepMode;
+                        if (sweepMode) { autoSpin = false; targetRx = targetRy = null; }
+                        syncHudUI();
+                    });
+                }
+                if (explodeBtn) {
+                    explodeBtn.addEventListener('click', () => {
+                        buildLoop = false;
+                        explodeTarget = explodeTarget > 0.45 ? 0 : 0.95;
+                        syncHudUI();
+                    });
+                }
+                if (buildBtn) {
+                    buildBtn.addEventListener('click', () => {
+                        buildLoop = !buildLoop;
+                        if (buildLoop) buildClock = -Math.PI / 2;
+                        syncHudUI();
+                    });
+                }
+                if (xrayBtn) {
+                    xrayBtn.addEventListener('click', () => {
+                        xrayMode = !xrayMode;
+                        if (applyXrayMaterials) applyXrayMaterials();
+                        syncHudUI();
+                    });
+                }
+                if (explodeSlider) {
+                    explodeSlider.addEventListener('input', e => {
+                        buildLoop = false;
+                        explodeTarget = clamp(Number(e.target.value) / 100, 0, 1);
+                        syncHudUI();
+                    });
+                }
+                if (zoomInBtn) zoomInBtn.addEventListener('click', () => { targetZoom = clamp(targetZoom + 0.24, 0.65, 2.35); });
+                if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => { targetZoom = clamp(targetZoom - 0.24, 0.65, 2.35); });
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', () => {
+                        targetRx = 0.16; targetRy = -0.42;
+                        targetZoom = 1.0; targetPanX = 0; targetPanY = 0;
+                        explodeTarget = 0; buildLoop = false; xrayMode = false;
+                        autoSpin = true; sweepMode = false;
+                        if (applyXrayMaterials) applyXrayMaterials();
+                        syncHudUI();
+                    });
+                }
+
+                // Component Inspection Presets (Row 2)
+                const FOCUS_PRESETS = {
+                    full:  { rx: 0.16, ry: -0.42, zoom: 1.0,  px: 0,     py: 0,     exp: null, xray: null },
+                    esp32: { rx: 0.12, ry: -0.18, zoom: 1.68, px: 0,     py: 0.12,  exp: 0.85, xray: false },
+                    dht22: { rx: 0.34, ry: -0.32, zoom: 1.72, px: 0.42,  py: -0.95, exp: 0.55, xray: null },
+                    mq135: { rx: 0.36, ry: 0.34,  zoom: 1.72, px: -0.44, py: -0.92, exp: 0.55, xray: null },
+                    oled:  { rx: 0.06, ry: 0.08,  zoom: 1.55, px: 0,     py: 0.05,  exp: 0.45, xray: null },
+                    top:   { rx: 0.88, ry: -0.22, zoom: 1.18, px: 0,     py: -0.25, exp: null, xray: null }
+                };
+                document.querySelectorAll('.p3d-cam').forEach(btn => btn.addEventListener('click', () => {
+                    const p = FOCUS_PRESETS[btn.dataset.focus] || FOCUS_PRESETS.full;
+                    autoSpin = false; sweepMode = false; buildLoop = false;
+                    targetRx = p.rx; targetRy = p.ry;
+                    targetZoom = p.zoom; targetPanX = p.px; targetPanY = p.py;
+                    if (p.exp !== null && explodeTarget < 0.35) explodeTarget = p.exp;
+                    if (p.xray !== null) { xrayMode = p.xray; if (applyXrayMaterials) applyXrayMaterials(); }
+                    syncHudUI();
+                    document.querySelectorAll('.p3d-cam').forEach(b => {
+                        b.className = b === btn
+                            ? 'p3d-cam px-2.5 py-1 rounded-lg border border-sky-400 bg-sky-500/25 text-sky-200 backdrop-blur-md transition'
+                            : 'p3d-cam px-2.5 py-1 rounded-lg border border-slate-700/90 bg-slate-900/85 text-slate-300 hover:text-white hover:border-slate-500 backdrop-blur-md transition';
+                    });
+                }));
+
+                function stepSharedAnimation() {
+                    if (targetRx !== null && targetRy !== null) {
+                        rx += (targetRx - rx) * 0.12;
+                        ry += (targetRy - ry) * 0.12;
+                        if (Math.abs(targetRx - rx) < 0.003 && Math.abs(targetRy - ry) < 0.003) {
+                            rx = targetRx; ry = targetRy; targetRx = targetRy = null;
+                        }
+                    } else if (!dragging) {
+                        if (autoSpin) {
+                            ry += 0.0085;
+                        } else if (sweepMode) {
+                            sweepClock += 0.018;
+                            ry = Math.sin(sweepClock) * 0.95;
+                            rx = 0.22 + Math.sin(sweepClock * 0.7) * 0.24;
+                        }
+                    }
+                    if (buildLoop) {
+                        buildClock += 0.022;
+                        explodeTarget = clamp(Math.sin(buildClock) * 0.62 + 0.5, 0, 1);
+                        if (explodeSlider) explodeSlider.value = Math.round(explodeTarget * 100);
+                        if (explodePct) explodePct.textContent = `${Math.round(explodeTarget * 100)}%`;
+                    }
+                    explodeAmt += (explodeTarget - explodeAmt) * 0.09;
+                    zoom += (targetZoom - zoom) * 0.12;
+                    panX += (targetPanX - panX) * 0.12;
+                    panY += (targetPanY - panY) * 0.12;
+                }
+
+                let applyXrayMaterials = null;
+
+                // Progressive WebGL context initialization (avoids high-performance GPU caveat failures on GitHub Pages)
+                let renderer = null;
+                if (window.THREE) {
+                    const attempts = [
+                        () => new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }),
+                        () => new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, failIfMajorPerformanceCaveat: false }),
+                        () => {
+                            const fresh = canvas.cloneNode(false);
+                            canvas.parentNode.replaceChild(fresh, canvas);
+                            canvas = fresh;
+                            return new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
+                        }
+                    ];
+                    for (const make of attempts) {
+                        try {
+                            renderer = make();
+                            if (renderer && renderer.getContext()) break;
+                        } catch (e) { renderer = null; }
+                    }
+                }
+
+                // =====================================================================
+                // FALLBACK: PURE HTML5 2D-CANVAS 3D PERSPECTIVE ENGINE (IF WEBGL OFF)
+                // =====================================================================
+                if (!renderer) {
+                    const ctx2d = canvas.getContext('2d');
+                    if (!ctx2d) return;
+                    window.updateProduct3DScreen = (temp, hum, ppm, statusLabel, tone) => {
+                        currentTone = tone || 'normal';
+                        renderOledCanvas(oledCanvas);
+                    };
+                    window.updateProduct3DScreen(sim.temp, sim.hum, sim.ppm, 'Normal', 'normal');
+
+                    function rotPt(x, y, z, ax, ay) {
+                        const cy = Math.cos(ay), sy = Math.sin(ay);
+                        const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+                        const cx = Math.cos(ax), sx = Math.sin(ax);
+                        const y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+                        return { x: x1, y: y2, z: z2 };
+                    }
+                    function proj(pt, w, h) {
+                        const fov = 460 * zoom;
+                        const dist = 5.8 + explodeAmt * 1.3;
+                        const s = fov / Math.max(1.2, dist - pt.z);
+                        return { x: w * 0.5 + (pt.x + panX) * s, y: h * 0.54 - (pt.y + panY) * s, z: pt.z, s };
+                    }
+                    function drawQuad(pts3d, fill, stroke, alpha = 1) {
+                        const w = canvas.width, h = canvas.height;
+                        const p = pts3d.map(v => proj(rotPt(v[0], v[1], v[2], rx, ry), w, h));
+                        ctx2d.save();
+                        ctx2d.globalAlpha = alpha;
+                        ctx2d.beginPath();
+                        p.forEach((pt, i) => i ? ctx2d.lineTo(pt.x, pt.y) : ctx2d.moveTo(pt.x, pt.y));
+                        ctx2d.closePath();
+                        if (fill) { ctx2d.fillStyle = fill; ctx2d.fill(); }
+                        if (stroke) { ctx2d.strokeStyle = stroke; ctx2d.lineWidth = 1.4; ctx2d.stroke(); }
+                        ctx2d.restore();
+                    }
+                    function boxFaces(cx, cy, cz, hw, hh, hd, colors, alpha = 1) {
+                        return [
+                            { v: [[cx-hw,cy-hh,cz+hd],[cx+hw,cy-hh,cz+hd],[cx+hw,cy+hh,cz+hd],[cx-hw,cy+hh,cz+hd]], c: colors.f, s: colors.s, a: alpha },
+                            { v: [[cx+hw,cy-hh,cz-hd],[cx-hw,cy-hh,cz-hd],[cx-hw,cy+hh,cz-hd],[cx+hw,cy+hh,cz-hd]], c: colors.b || colors.f, s: colors.s, a: alpha },
+                            { v: [[cx-hw,cy-hh,cz-hd],[cx-hw,cy-hh,cz+hd],[cx-hw,cy+hh,cz+hd],[cx-hw,cy+hh,cz-hd]], c: colors.l || colors.side, s: colors.s, a: alpha },
+                            { v: [[cx+hw,cy-hh,cz+hd],[cx+hw,cy-hh,cz-hd],[cx+hw,cy+hh,cz-hd],[cx+hw,cy+hh,cz+hd]], c: colors.r || colors.side, s: colors.s, a: alpha },
+                            { v: [[cx-hw,cy+hh,cz+hd],[cx+hw,cy+hh,cz+hd],[cx+hw,cy+hh,cz-hd],[cx-hw,cy+hh,cz-hd]], c: colors.t || colors.f, s: colors.s, a: alpha },
+                            { v: [[cx-hw,cy-hh,cz-hd],[cx+hw,cy-hh,cz-hd],[cx+hw,cy-hh,cz+hd],[cx-hw,cy-hh,cz+hd]], c: colors.d || colors.side, s: colors.s, a: alpha }
+                        ];
+                    }
+                    (function tickFallback() {
+                        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                        const cw = stage.clientWidth, ch = stage.clientHeight;
+                        if (canvas.width !== Math.floor(cw * dpr) || canvas.height !== Math.floor(ch * dpr)) {
+                            canvas.width = Math.floor(cw * dpr); canvas.height = Math.floor(ch * dpr);
+                        }
+                        stepSharedAnimation();
+                        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+
+                        const shellAlpha = xrayMode ? 0.22 : 1.0;
+                        const zRear = -0.05 - 1.22 * explodeAmt;
+                        const zPcb  = 0.08 * explodeAmt;
+                        const zFront = 0.46 + 1.32 * explodeAmt;
+                        const yDht = 1.42 + 0.85 * explodeAmt;
+                        const yMq  = 1.38 + 0.80 * explodeAmt;
+
+                        const faces = [];
+                        faces.push(...boxFaces(0, 0, zRear, 1.02, 1.10, 0.44, { f: '#cbd5e1', b: '#cbd5e1', side: '#94a3b8', t: '#e2e8f0', s: '#64748b' }, shellAlpha));
+                        faces.push(...boxFaces(0, 0, zPcb - 0.04, 0.82, 0.90, 0.03, { f: '#0f172a', side: '#1e293b', s: '#38bdf8' }, 1));
+                        faces.push(...boxFaces(0, -0.02, zPcb + 0.02, 0.34, 0.50, 0.035, { f: '#111827', side: '#030712', s: '#cbd5e1' }, 1));
+                        faces.push(...boxFaces(0, 0.12, zPcb + 0.065, 0.23, 0.24, 0.03, { f: '#cbd5e1', side: '#94a3b8', s: '#475569' }, 1));
+                        faces.push(...boxFaces(-0.46, yDht - 0.36, 0.02, 0.28, 0.38, 0.02, { f: '#dc2626', side: '#991b1b', s: '#fca5a5' }, 1));
+                        faces.push(...boxFaces(-0.46, yDht + 0.06, 0.05, 0.25, 0.28, 0.12, { f: '#f8fafc', side: '#e2e8f0', s: '#94a3b8' }, 1));
+                        faces.push(...boxFaces(0.49, yMq - 0.34, 0.02, 0.30, 0.36, 0.02, { f: '#0284c7', side: '#0369a1', s: '#7dd3fc' }, 1));
+                        faces.push(...boxFaces(0.49, yMq + 0.06, 0.06, 0.22, 0.24, 0.20, { f: '#cbd5e1', side: '#94a3b8', s: '#475569' }, 1));
+                        faces.push(...boxFaces(0, 0, zFront, 1.02, 1.10, 0.05, { f: '#dde4ec', side: '#94a3b8', s: '#64748b' }, shellAlpha));
+                        faces.push(...boxFaces(0, 0.02, zFront + 0.056, 0.64, 0.34, 0.01, { f: '#020617', side: '#0f172a', s: '#38bdf8' }, 1));
+
+                        faces.forEach(fc => {
+                            fc.depth = fc.v.reduce((acc, v) => acc + rotPt(v[0], v[1], v[2], rx, ry).z, 0) / 4;
+                        });
+                        faces.sort((a, b) => a.depth - b.depth);
+
+                        if (explodeAmt > 0.03 || xrayMode) {
+                            const wires = [
+                                [[-0.28, 0.22, zPcb + 0.03], [-0.46, yDht - 0.55, 0.02], '#10b981'],
+                                [[-0.28, 0.36, zPcb + 0.03], [-0.42, yDht - 0.55, 0.02], '#ef4444'],
+                                [[0.28, 0.30, zPcb + 0.03],  [0.49, yMq - 0.52, 0.02],   '#34d399'],
+                                [[-0.28, -0.35, zPcb + 0.03],[0.45, yMq - 0.52, 0.02],   '#f59e0b'],
+                                [[0.28, 0.20, zPcb + 0.03],  [0.24, 0.02, zFront - 0.04],'#38bdf8'],
+                                [[0.28, 0.12, zPcb + 0.03],  [0.16, 0.02, zFront - 0.04],'#7dd3fc'],
+                                [[-0.28, 0.04, zPcb + 0.03], [-0.46, -0.52, zPcb + 0.05],'#fb7185']
+                            ];
+                            wires.forEach(([a, b, col]) => {
+                                const pa = proj(rotPt(a[0], a[1], a[2], rx, ry), canvas.width, canvas.height);
+                                const pb = proj(rotPt(b[0], b[1], b[2], rx, ry), canvas.width, canvas.height);
+                                ctx2d.strokeStyle = col;
+                                ctx2d.lineWidth = Math.max(2, 2.8 * zoom);
+                                ctx2d.beginPath();
+                                ctx2d.moveTo(pa.x, pa.y);
+                                ctx2d.quadraticCurveTo((pa.x + pb.x) * 0.5, Math.min(pa.y, pb.y) - 18, pb.x, pb.y);
+                                ctx2d.stroke();
+                            });
+                        }
+
+                        faces.forEach(fc => drawQuad(fc.v, fc.c, fc.s, fc.a));
+
+                        if (Math.cos(ry) * Math.cos(rx) > 0.12) {
+                            const tl = proj(rotPt(-0.60, 0.33, zFront + 0.068, rx, ry), canvas.width, canvas.height);
+                            const br = proj(rotPt(0.60, -0.29, zFront + 0.068, rx, ry), canvas.width, canvas.height);
+                            const ow = br.x - tl.x, oh = br.y - tl.y;
+                            if (ow > 24 && oh > 14) ctx2d.drawImage(oledCanvas, tl.x, tl.y, ow, oh);
+                        }
+                        requestAnimationFrame(tickFallback);
+                    })();
                     return;
                 }
 
-                let renderer;
-                try {
-                    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-                } catch (err) {
-                    if (fallbackEl) fallbackEl.classList.remove('hidden');
-                    return;
-                }
+                // =====================================================================
+                // PRIMARY ENGINE: PHOTOREALISTIC THREE.JS WEBGL 3D CAD SCENE
+                // =====================================================================
                 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 renderer.outputEncoding = THREE.sRGBEncoding;
-                renderer.shadowMap.enabled = true;
-                renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
                 const scene = new THREE.Scene();
-                const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 40);
-                camera.position.set(0, 0.35, 6.2);
+                const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 50);
+                camera.position.set(0, 0.25, 6.4);
 
-                // Studio 3-point lighting for realistic brushed aluminum & steel mesh highlights
-                scene.add(new THREE.HemisphereLight(0xf8fafc, 0x334155, 1.15));
+                scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 1.25));
                 const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
-                keyLight.position.set(4.5, 6.5, 5.5);
-                keyLight.castShadow = true;
-                keyLight.shadow.mapSize.set(1024, 1024);
+                keyLight.position.set(4.8, 6.8, 5.8);
                 scene.add(keyLight);
 
-                const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.65);
-                fillLight.position.set(-5.0, 2.5, 3.5);
+                const fillLight = new THREE.DirectionalLight(0xbae6fd, 0.72);
+                fillLight.position.set(-5.2, 2.8, 3.8);
                 scene.add(fillLight);
 
-                const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
-                rimLight.position.set(0.5, 4.0, -5.5);
+                const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.58);
+                rimLight.position.set(0.5, 4.2, -5.8);
                 scene.add(rimLight);
 
-                // Helper to create rounded-rectangle Shape
                 function roundedRectShape(w, h, r) {
                     const s = new THREE.Shape();
                     const x = -w / 2, y = -h / 2;
@@ -3519,7 +3817,6 @@ void loop() {
                     return s;
                 }
 
-                // Brushed aluminum texture for realistic metallic sheen
                 function makeBrushedMetalTexture() {
                     const c = document.createElement('canvas');
                     c.width = 512; c.height = 512;
@@ -3527,7 +3824,7 @@ void loop() {
                     ctx.fillStyle = '#dde3ea';
                     ctx.fillRect(0, 0, 512, 512);
                     for (let y = 0; y < 512; y++) {
-                        const v = 212 + Math.floor(Math.random() * 26);
+                        const v = 212 + Math.floor(Math.random() * 24);
                         ctx.fillStyle = `rgb(${v},${v + 3},${v + 7})`;
                         ctx.fillRect(0, y, 512, 1);
                     }
@@ -3536,43 +3833,26 @@ void loop() {
                     return tex;
                 }
 
-                // Front panel engraving (SEMS house+leaf logo + bottom leaf divider matching photo)
                 function makeFrontArtworkTexture() {
                     const c = document.createElement('canvas');
                     c.width = 1024; c.height = 1120;
                     const ctx = c.getContext('2d');
                     ctx.clearRect(0, 0, c.width, c.height);
-
-                    const ink = '#2b313a';
-                    ctx.fillStyle = ink;
-                    ctx.strokeStyle = ink;
-
-                    // House outline + tilted inner leaf (top-left of header)
-                    ctx.lineWidth = 11;
-                    ctx.lineJoin = 'round';
+                    const ink = '#242a32';
+                    ctx.fillStyle = ink; ctx.strokeStyle = ink;
+                    ctx.lineWidth = 11; ctx.lineJoin = 'round';
                     ctx.beginPath();
-                    ctx.moveTo(190, 178);
-                    ctx.lineTo(295, 96);
-                    ctx.lineTo(400, 178);
-                    ctx.lineTo(400, 290);
-                    ctx.lineTo(190, 290);
-                    ctx.closePath();
+                    ctx.moveTo(190, 178); ctx.lineTo(295, 96); ctx.lineTo(400, 178);
+                    ctx.lineTo(400, 290); ctx.lineTo(190, 290); ctx.closePath();
                     ctx.stroke();
-
-                    // Inner tilted leaf
                     ctx.beginPath();
                     ctx.moveTo(270, 258);
                     ctx.bezierCurveTo(232, 224, 244, 152, 344, 146);
                     ctx.bezierCurveTo(334, 226, 296, 252, 270, 258);
                     ctx.fill();
-                    ctx.lineWidth = 6;
-                    ctx.strokeStyle = '#dde3ea';
-                    ctx.beginPath();
-                    ctx.moveTo(262, 266);
-                    ctx.quadraticCurveTo(294, 212, 326, 172);
-                    ctx.stroke();
+                    ctx.lineWidth = 6; ctx.strokeStyle = '#dde3ea';
+                    ctx.beginPath(); ctx.moveTo(262, 266); ctx.quadraticCurveTo(294, 212, 326, 172); ctx.stroke();
 
-                    // Bold "SEMS" + Subtitle matching photo
                     ctx.fillStyle = ink;
                     ctx.font = '800 104px "Plus Jakarta Sans", system-ui, sans-serif';
                     ctx.textBaseline = 'top';
@@ -3581,7 +3861,6 @@ void loop() {
                     ctx.fillText('Smart Environmental', 432, 214);
                     ctx.fillText('Monitoring System', 432, 252);
 
-                    // Bottom horizontal rules + centered leaf emblem
                     ctx.fillStyle = '#333b46';
                     ctx.fillRect(145, 962, 270, 5);
                     ctx.fillRect(609, 962, 270, 5);
@@ -3592,188 +3871,341 @@ void loop() {
                     ctx.bezierCurveTo(-48, -16, 4, -46, 48, -38);
                     ctx.bezierCurveTo(44, 12, 4, 34, -34, 26);
                     ctx.fill();
-                    ctx.strokeStyle = '#d8dee6';
-                    ctx.lineWidth = 4;
-                    ctx.beginPath();
-                    ctx.moveTo(-40, 30);
-                    ctx.quadraticCurveTo(2, -4, 34, -22);
-                    ctx.stroke();
+                    ctx.strokeStyle = '#d8dee6'; ctx.lineWidth = 4;
+                    ctx.beginPath(); ctx.moveTo(-40, 30); ctx.quadraticCurveTo(2, -4, 34, -22); ctx.stroke();
                     ctx.restore();
 
                     const tex = new THREE.CanvasTexture(c);
                     tex.encoding = THREE.sRGBEncoding;
-                    tex.anisotropy = 4;
                     return tex;
                 }
 
-                // Back panel spec decal texture
                 function makeBackLabelTexture() {
                     const c = document.createElement('canvas');
                     c.width = 512; c.height = 320;
                     const ctx = c.getContext('2d');
-                    ctx.clearRect(0, 0, c.width, c.height);
-                    ctx.strokeStyle = 'rgba(43,49,58,0.55)';
-                    ctx.lineWidth = 5;
+                    ctx.strokeStyle = 'rgba(43,49,58,0.55)'; ctx.lineWidth = 5;
                     ctx.strokeRect(24, 24, 464, 272);
-                    ctx.fillStyle = '#262b33';
-                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#262b33'; ctx.textAlign = 'center';
                     ctx.font = '800 36px "JetBrains Mono", monospace';
                     ctx.fillText('SEMS-NODE v2.4', 256, 98);
                     ctx.font = '600 22px "JetBrains Mono", monospace';
                     ctx.fillStyle = '#3b424d';
-                    ctx.fillText('ESP32-WROOM-32  |  Wi-Fi + TG', 256, 156);
-                    ctx.fillText('5V USB-C  •  GPIO 26 / 32 / 36', 256, 200);
+                    ctx.fillText('ESP32-WROOM-32UE | Wi-Fi + TG', 256, 156);
+                    ctx.fillText('5V USB-C • GPIO 26 / 32 / 36', 256, 200);
                     ctx.font = '700 18px "JetBrains Mono", monospace';
-                    ctx.fillText('DESIGNED FOR FIELD TELEMETRY', 256, 254);
+                    ctx.fillText('MVK ELECTRONICS • VER 1.0', 256, 254);
                     const tex = new THREE.CanvasTexture(c);
                     tex.encoding = THREE.sRGBEncoding;
                     return tex;
                 }
 
-                // Woven stainless steel mesh texture + bump for MQ-135 cap
+                // Picture #1: Realistic Black 30-Pin ESP32-WROOM-32UE PCB Texture
+                function makeEsp32DevkitTexture() {
+                    const c = document.createElement('canvas');
+                    c.width = 512; c.height = 768;
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#12151c';
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(58, 18, 396, 365);
+
+                    const leftPins = ['3V3','EN','VP','VN','34','35','32','33','25','26','27','14','12','GND','5V'];
+                    const rightPins = ['GND','23','22','TX','RX','21','GND','19','18','5','17','16','4','2','15'];
+                    ctx.font = '700 20px "JetBrains Mono", monospace';
+                    ctx.textBaseline = 'middle';
+                    for (let i = 0; i < 15; i++) {
+                        const py = 44 + i * 48.5;
+                        ctx.fillStyle = '#d4af37';
+                        ctx.beginPath(); ctx.arc(24, py, 12, 0, Math.PI * 2); ctx.fill();
+                        ctx.beginPath(); ctx.arc(488, py, 12, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#090b10';
+                        ctx.beginPath(); ctx.arc(24, py, 5.5, 0, Math.PI * 2); ctx.fill();
+                        ctx.beginPath(); ctx.arc(488, py, 5.5, 0, Math.PI * 2); ctx.fill();
+
+                        ctx.fillStyle = '#f1f5f9';
+                        ctx.textAlign = 'left';
+                        ctx.fillText(leftPins[i], 44, py);
+                        ctx.textAlign = 'right';
+                        ctx.fillText(rightPins[i], 468, py);
+                    }
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.font = '700 21px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('EN', 112, 622);
+                    ctx.fillText('Boot', 402, 622);
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                }
+
+                // Picture #1: ESPRESSIF ESP32-WROOM-32UE Silver RF Shield Texture + QR Matrix
+                function makeEspShieldTexture() {
+                    const c = document.createElement('canvas');
+                    c.width = 512; c.height = 512;
+                    const ctx = c.getContext('2d');
+                    const g = ctx.createLinearGradient(0, 0, 512, 512);
+                    g.addColorStop(0, '#d8dee6'); g.addColorStop(0.5, '#b8c1cc'); g.addColorStop(1, '#94a0ae');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, 0, 512, 512);
+                    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 8;
+                    ctx.strokeRect(10, 10, 492, 492);
+
+                    ctx.fillStyle = '#334155';
+                    ctx.beginPath(); ctx.arc(74, 76, 30, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = '#d8dee6';
+                    ctx.beginPath(); ctx.arc(74, 76, 17, 0, Math.PI * 2); ctx.fill();
+
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('ESPRESSIF', 118, 92);
+                    ctx.font = '700 30px "JetBrains Mono", monospace';
+                    ctx.fillText('ESP32-WROOM-32UE', 44, 162);
+                    ctx.font = '800 54px sans-serif';
+                    ctx.fillText('CE', 44, 236);
+                    ctx.font = '600 18px "JetBrains Mono", monospace';
+                    ctx.fillText('FCC ID:2AC7Z-ESP32WROOM32UE', 44, 286);
+                    ctx.font = '700 26px "JetBrains Mono", monospace';
+                    ctx.fillText('XX0H32', 44, 430);
+
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.fillRect(304, 314, 156, 156);
+                    ctx.fillStyle = '#1e293b';
+                    for (let r = 0; r < 10; r++) {
+                        for (let col = 0; col < 10; col++) {
+                            if (r === 0 || col === 0 || r === 9 || (r * 7 + col * 13) % 3 === 0) {
+                                ctx.fillRect(314 + col * 13.6, 324 + r * 13.6, 11, 11);
+                            }
+                        }
+                    }
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                }
+
+                // Picture #2: Red Breakout PCB Texture for AM2302 DHT22 Sensor
+                function makeDhtRedPcbTexture() {
+                    const c = document.createElement('canvas');
+                    c.width = 384; c.height = 576;
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#b91c1c';
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+                    ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
+
+                    [[64, 504], [320, 504]].forEach(([hx, hy]) => {
+                        ctx.fillStyle = '#cbd5e1';
+                        ctx.beginPath(); ctx.arc(hx, hy, 26, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#090d16';
+                        ctx.beginPath(); ctx.arc(hx, hy, 14, 0, Math.PI * 2); ctx.fill();
+                    });
+
+                    ctx.save();
+                    ctx.translate(34, 380);
+                    ctx.rotate(-Math.PI / 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 22px "JetBrains Mono", monospace';
+                    ctx.fillText('AM2302 DHT22 Sensor', 0, 0);
+                    ctx.restore();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 21px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('DAT  VCC  GND', 192, 462);
+                    ctx.fillText('140C08', 300, 396);
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                }
+
+                // Picture #3: Blue Breakout PCB + Stamped "MQ135" Chrome Collar Textures
+                function makeMqBluePcbTexture() {
+                    const c = document.createElement('canvas');
+                    c.width = 384; c.height = 540;
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#0369a1';
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+                    ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
+                    [[48, 48], [336, 48], [48, 484], [336, 484]].forEach(([hx, hy]) => {
+                        ctx.fillStyle = '#e2e8f0';
+                        ctx.beginPath(); ctx.arc(hx, hy, 22, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#090d16';
+                        ctx.beginPath(); ctx.arc(hx, hy, 12, 0, Math.PI * 2); ctx.fill();
+                    });
+                    ctx.fillStyle = '#e0f2fe';
+                    ctx.font = '700 20px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('VCC GND DO AO', 192, 496);
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                }
+
+                function makeMqCollarTexture() {
+                    const c = document.createElement('canvas');
+                    c.width = 512; c.height = 128;
+                    const ctx = c.getContext('2d');
+                    const g = ctx.createLinearGradient(0, 0, 512, 0);
+                    g.addColorStop(0, '#cbd5e1'); g.addColorStop(0.5, '#f8fafc'); g.addColorStop(1, '#94a3b8');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, 0, 512, 128);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '900 68px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText('MQ135', 256, 68);
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                }
+
                 function makeSteelMeshTextures() {
                     const c = document.createElement('canvas');
                     c.width = 256; c.height = 256;
                     const ctx = c.getContext('2d');
                     ctx.fillStyle = '#525b66';
                     ctx.fillRect(0, 0, 256, 256);
-                    for (let i = 0; i < 256; i += 8) {
-                        ctx.fillStyle = 'rgba(241,245,249,0.75)';
-                        ctx.fillRect(i, 0, 3, 256);
-                        ctx.fillRect(0, i, 256, 3);
-                        ctx.fillStyle = 'rgba(15,23,42,0.55)';
-                        ctx.fillRect(i + 4, 0, 2, 256);
-                        ctx.fillRect(0, i + 4, 256, 2);
+                    for (let i = 0; i < 256; i += 6) {
+                        ctx.fillStyle = 'rgba(241,245,249,0.82)';
+                        ctx.fillRect(i, 0, 2.5, 256);
+                        ctx.fillRect(0, i, 256, 2.5);
+                        ctx.fillStyle = 'rgba(15,23,42,0.6)';
+                        ctx.fillRect(i + 3, 0, 1.5, 256);
+                        ctx.fillRect(0, i + 3, 256, 1.5);
                     }
                     const diff = new THREE.CanvasTexture(c);
                     diff.wrapS = diff.wrapT = THREE.RepeatWrapping;
-                    diff.repeat.set(5, 3);
+                    diff.repeat.set(6, 4);
                     diff.encoding = THREE.sRGBEncoding;
                     return diff;
                 }
 
-                // Live OLED screen canvas texture rendered by exact simulation renderOledCanvas() (128x64 scaled 4x)
-                const oledCanvas = document.createElement('canvas');
-                oledCanvas.width = 512; oledCanvas.height = 256;
+                function makePcbSilkscreenTexture() {
+                    const c = document.createElement('canvas');
+                    c.width = 1024; c.height = 1120;
+                    const ctx = c.getContext('2d');
+                    const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+                    grad.addColorStop(0, '#0f172a'); grad.addColorStop(0.55, '#0b1120'); grad.addColorStop(1, '#070b14');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, c.width, c.height);
+
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.36)'; ctx.lineWidth = 4;
+                    ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
+
+                    const drawTrace = (color, width, pts) => {
+                        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                        ctx.beginPath();
+                        pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+                        ctx.stroke();
+                    };
+                    drawTrace('#34d399', 8, [[760, 170], [680, 260], [680, 410], [600, 410]]);
+                    drawTrace('#f59e0b', 7, [[424, 710], [110, 710], [110, 140], [690, 140]]);
+                    drawTrace('#f87171', 8, [[424, 520], [310, 520], [260, 580], [260, 790]]);
+                    drawTrace('#38bdf8', 8, [[600, 430], [720, 430], [780, 360], [780, 290]]);
+                    drawTrace('#38bdf8', 8, [[600, 485], [740, 485], [815, 410], [815, 290]]);
+                    drawTrace('#34d399', 8, [[424, 580], [340, 580], [250, 470], [250, 220]]);
+
+                    [[58, 58], [966, 58], [58, 1062], [966, 1062]].forEach(([gx, gy]) => {
+                        ctx.fillStyle = '#fbbf24';
+                        ctx.beginPath(); ctx.arc(gx, gy, 24, 0, Math.PI * 2); ctx.fill();
+                        ctx.fillStyle = '#070b14';
+                        ctx.beginPath(); ctx.arc(gx, gy, 11, 0, Math.PI * 2); ctx.fill();
+                    });
+
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '700 24px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('SEMS-ESP32 SYSTEM CARRIER • REV 2.4', 512, 1054);
+
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.encoding = THREE.sRGBEncoding;
+                    return tex;
+                }
+
                 const oledTex = new THREE.CanvasTexture(oledCanvas);
                 oledTex.encoding = THREE.sRGBEncoding;
-                oledTex.anisotropy = 4;
 
                 const productGroup = new THREE.Group();
-                productGroup.position.y = -0.18;
+                productGroup.position.y = -0.16;
                 scene.add(productGroup);
 
-                // Mechanical Exploded-View Layer Subgroups
                 const rearHousingGroup = new THREE.Group();
                 const innerPcbGroup = new THREE.Group();
                 const frontPanelGroup = new THREE.Group();
                 const frontScrewsGroup = new THREE.Group();
                 const feetGroup = new THREE.Group();
-                productGroup.add(rearHousingGroup, innerPcbGroup, frontPanelGroup, frontScrewsGroup, feetGroup);
+                const wiresGroup = new THREE.Group();
+                productGroup.add(rearHousingGroup, innerPcbGroup, frontPanelGroup, frontScrewsGroup, feetGroup, wiresGroup);
 
-                // Desk / Studio Shadow Floor Plane
-                const floorMat = new THREE.ShadowMaterial({ opacity: 0.24 });
-                const floorMesh = new THREE.Mesh(new THREE.CircleGeometry(3.5, 48), floorMat);
-                floorMesh.rotation.x = -Math.PI / 2;
-                floorMesh.position.y = -1.26;
-                floorMesh.receiveShadow = true;
-                productGroup.add(floorMesh);
-
-                // 1. Hollow Brushed Aluminum Rear Unibody Shell + Rear Wall
+                // Shell Materials (Supports Translucent X-Ray Shell toggle!)
                 const aluTex = makeBrushedMetalTexture();
                 const aluMat = new THREE.MeshStandardMaterial({
-                    map: aluTex,
-                    color: 0xe2e8f0,
-                    metalness: 0.56,
-                    roughness: 0.30
+                    map: aluTex, color: 0xe2e8f0, metalness: 0.54, roughness: 0.30
                 });
-                const innerWallMat = new THREE.MeshStandardMaterial({
-                    color: 0x94a3b8,
-                    metalness: 0.45,
-                    roughness: 0.45
-                });
+                const frontArtMat = new THREE.MeshBasicMaterial({ map: makeFrontArtworkTexture(), transparent: true });
+                const backArtMat = new THREE.MeshBasicMaterial({ map: makeBackLabelTexture(), transparent: true });
+                const innerWallMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.4, roughness: 0.5 });
 
-                // Outer unibody walls with hollow interior cavity (1.76 x 1.90 opening for internal PCB)
+                applyXrayMaterials = () => {
+                    aluMat.transparent = xrayMode;
+                    aluMat.opacity = xrayMode ? 0.22 : 1.0;
+                    aluMat.depthWrite = !xrayMode;
+                    aluMat.needsUpdate = true;
+                    innerWallMat.transparent = xrayMode;
+                    innerWallMat.opacity = xrayMode ? 0.12 : 1.0;
+                    innerWallMat.depthWrite = !xrayMode;
+                    innerWallMat.needsUpdate = true;
+                    frontArtMat.opacity = xrayMode ? 0.38 : 1.0;
+                    backArtMat.opacity = xrayMode ? 0.35 : 1.0;
+                };
+
+                // 1. Hollow Brushed Aluminum Unibody Rear Housing
                 const shellOuterShape = roundedRectShape(2.04, 2.18, 0.14);
                 shellOuterShape.holes.push(roundedRectShape(1.76, 1.90, 0.08));
                 const shellRimGeo = new THREE.ExtrudeGeometry(shellOuterShape, {
-                    depth: 0.78,
-                    bevelEnabled: true,
-                    bevelThickness: 0.055,
-                    bevelSize: 0.06,
-                    bevelSegments: 4,
-                    curveSegments: 16
+                    depth: 0.78, bevelEnabled: true, bevelThickness: 0.055, bevelSize: 0.06, bevelSegments: 4, curveSegments: 16
                 });
                 shellRimGeo.center();
                 const shellRimMesh = new THREE.Mesh(shellRimGeo, aluMat);
-                shellRimMesh.position.z = -0.025; // spans z in [-0.47, +0.42]
-                shellRimMesh.castShadow = true;
-                shellRimMesh.receiveShadow = true;
+                shellRimMesh.position.z = -0.025;
                 rearHousingGroup.add(shellRimMesh);
 
-                // Solid rear aluminum wall closing back face seamlessly at z in [-0.51, -0.40]
                 const rearWallGeo = new THREE.ExtrudeGeometry(roundedRectShape(2.04, 2.18, 0.14), {
-                    depth: 0.05,
-                    bevelEnabled: true,
-                    bevelThickness: 0.03,
-                    bevelSize: 0.06,
-                    bevelSegments: 4,
-                    curveSegments: 16
+                    depth: 0.05, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.06, bevelSegments: 4, curveSegments: 16
                 });
                 rearWallGeo.center();
                 const rearWallMesh = new THREE.Mesh(rearWallGeo, aluMat);
                 rearWallMesh.position.z = -0.455;
-                rearWallMesh.castShadow = true;
-                rearWallMesh.receiveShadow = true;
                 rearHousingGroup.add(rearWallMesh);
 
-                // Dark inner floor liner inside aluminum pocket
-                const pocketBack = new THREE.Mesh(
-                    new THREE.PlaneGeometry(1.74, 1.88),
-                    innerWallMat
-                );
+                const pocketBack = new THREE.Mesh(new THREE.PlaneGeometry(1.74, 1.88), innerWallMat);
                 pocketBack.position.z = -0.398;
                 rearHousingGroup.add(pocketBack);
 
-                // Brass hex standoffs mounting internal PCB to rear wall
-                const brassMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.85, roughness: 0.25 });
-                const standoffGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.30, 6);
+                const brassMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.86, roughness: 0.24 });
+                const standoffGeo = new THREE.CylinderGeometry(0.042, 0.042, 0.30, 6);
                 standoffGeo.rotateX(Math.PI / 2);
                 [[-0.72, 0.78], [0.72, 0.78], [-0.72, -0.78], [0.72, -0.78]].forEach(([sx, sy]) => {
                     const st = new THREE.Mesh(standoffGeo, brassMat);
-                    st.position.set(sx, sy, -0.25);
+                    st.position.set(sx, sy, -0.24);
                     rearHousingGroup.add(st);
                 });
 
-                // Front Brushed Aluminum Faceplate (Separates forward in Exploded View)
+                // Front Brushed Aluminum Faceplate
                 const frontPlateGeo = new THREE.ExtrudeGeometry(roundedRectShape(2.04, 2.18, 0.14), {
-                    depth: 0.04,
-                    bevelEnabled: true,
-                    bevelThickness: 0.03,
-                    bevelSize: 0.06,
-                    bevelSegments: 4,
-                    curveSegments: 16
+                    depth: 0.04, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.06, bevelSegments: 4, curveSegments: 16
                 });
                 frontPlateGeo.center();
                 const frontPlateMesh = new THREE.Mesh(frontPlateGeo, aluMat);
-                frontPlateMesh.position.z = 0.46; // meets shellRim at +0.41, front face +0.51
-                frontPlateMesh.castShadow = true;
-                frontPlateMesh.receiveShadow = true;
+                frontPlateMesh.position.z = 0.46;
                 frontPanelGroup.add(frontPlateMesh);
 
-                // Front Artwork Decal Plane
-                const frontArt = new THREE.Mesh(
-                    new THREE.PlaneGeometry(1.94, 2.08),
-                    new THREE.MeshBasicMaterial({ map: makeFrontArtworkTexture(), transparent: true })
-                );
+                const frontArt = new THREE.Mesh(new THREE.PlaneGeometry(1.94, 2.08), frontArtMat);
                 frontArt.position.set(0, 0, 0.515);
                 frontPanelGroup.add(frontArt);
 
-                // Back Spec Label + USB-C Port Cutout (on Rear Housing)
-                const backArt = new THREE.Mesh(
-                    new THREE.PlaneGeometry(1.38, 0.86),
-                    new THREE.MeshBasicMaterial({ map: makeBackLabelTexture(), transparent: true })
-                );
+                const backArt = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 0.86), backArtMat);
                 backArt.position.set(0, 0.06, -0.515);
                 backArt.rotation.y = Math.PI;
                 rearHousingGroup.add(backArt);
@@ -3785,7 +4217,7 @@ void loop() {
                 usbOuter.position.set(0, -0.82, -0.505);
                 rearHousingGroup.add(usbOuter);
 
-                // 2. Recessed Center Black Display Bezel & Live OLED Screen (2:1 matching 128x64 Simulation OLED)
+                // 2. Recessed 128x64 OLED Glass Display + Rear I2C PCB
                 const bezelGeo = new THREE.ExtrudeGeometry(roundedRectShape(1.36, 0.76, 0.05), {
                     depth: 0.028, bevelEnabled: true, bevelSize: 0.014, bevelThickness: 0.014, bevelSegments: 3
                 });
@@ -3804,21 +4236,18 @@ void loop() {
                 oledMesh.position.set(0, 0.03, 0.530);
                 frontPanelGroup.add(oledMesh);
 
-                // Obsidian I2C OLED Carrier PCB behind faceplate + 4-pin header visible in Exploded View
                 const oledBackBoard = new THREE.Mesh(
                     new THREE.BoxGeometry(1.26, 0.72, 0.03),
-                    new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.25, roughness: 0.45 })
+                    new THREE.MeshStandardMaterial({ color: 0x0c4a6e, metalness: 0.25, roughness: 0.45 })
                 );
                 oledBackBoard.position.set(0, 0.03, 0.395);
                 frontPanelGroup.add(oledBackBoard);
-                const oledBackPinHdr = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.28, 0.06, 0.06),
-                    brassMat
-                );
+
+                const oledBackPinHdr = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), brassMat);
                 oledBackPinHdr.position.set(0.32, 0.31, 0.365);
                 frontPanelGroup.add(oledBackPinHdr);
 
-                // 3. Phillips Stainless Corner Screws (Front -> frontScrewsGroup, Back -> rearHousingGroup)
+                // 3. Corner Screws, Side Vents, Rubber Feet & Bottom Underglow LED
                 function makeScrew(x, y, z, rotY = 0) {
                     const sg = new THREE.Group();
                     const head = new THREE.Mesh(
@@ -3831,8 +4260,7 @@ void loop() {
                         new THREE.CylinderGeometry(0.024, 0.024, 0.14, 12),
                         new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.28 })
                     );
-                    shaft.rotation.x = Math.PI / 2;
-                    shaft.position.z = -0.075;
+                    shaft.rotation.x = Math.PI / 2; shaft.position.z = -0.075;
                     sg.add(shaft);
                     const slotMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
                     const s1 = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.012, 0.008), slotMat);
@@ -3840,18 +4268,15 @@ void loop() {
                     const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.056, 0.008), slotMat);
                     s2.position.z = 0.011;
                     sg.add(s1, s2);
-                    sg.position.set(x, y, z);
-                    sg.rotation.y = rotY;
+                    sg.position.set(x, y, z); sg.rotation.y = rotY;
                     return sg;
                 }
-                frontScrewsGroup.add(makeScrew(-0.84, -0.92, 0.514));
-                frontScrewsGroup.add(makeScrew(0.84, -0.92, 0.514));
-                rearHousingGroup.add(makeScrew(-0.84, 0.90, -0.514, Math.PI));
-                rearHousingGroup.add(makeScrew(0.84, 0.90, -0.514, Math.PI));
-                rearHousingGroup.add(makeScrew(-0.84, -0.90, -0.514, Math.PI));
-                rearHousingGroup.add(makeScrew(0.84, -0.90, -0.514, Math.PI));
+                frontScrewsGroup.add(makeScrew(-0.84, -0.92, 0.514), makeScrew(0.84, -0.92, 0.514));
+                rearHousingGroup.add(
+                    makeScrew(-0.84, 0.90, -0.514, Math.PI), makeScrew(0.84, 0.90, -0.514, Math.PI),
+                    makeScrew(-0.84, -0.90, -0.514, Math.PI), makeScrew(0.84, -0.90, -0.514, Math.PI)
+                );
 
-                // 4. Side Cooling Louver Vent Slots (Mounted cleanly on Rear Housing Sides)
                 const ventMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.2, roughness: 0.7 });
                 const ventYPositions = [0.64, 0.51, 0.38, 0.25, 0.12, -0.01, -0.56, -0.69, -0.82];
                 [-1.082, 1.082].forEach(sideX => {
@@ -3862,460 +4287,330 @@ void loop() {
                     });
                 });
 
-                // 5. Four Cylindrical Black Rubber Feet
                 const footGeo = new THREE.CylinderGeometry(0.11, 0.125, 0.11, 24);
                 const footMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.85, metalness: 0.05 });
                 [[-0.76, -0.32], [0.76, -0.32], [-0.76, 0.32], [0.76, 0.32]].forEach(([fx, fz]) => {
                     const foot = new THREE.Mesh(footGeo, footMat);
                     foot.position.set(fx, -1.205, fz);
-                    foot.castShadow = true;
                     feetGroup.add(foot);
                 });
 
-                // 6. Glowing Bottom Underglow LED Diffuser Bar + Real PointLight (frontPanelGroup)
                 const ledMat = new THREE.MeshStandardMaterial({
-                    color: 0xe0f2fe,
-                    emissive: 0x7dd3fc,
-                    emissiveIntensity: 1.45,
-                    roughness: 0.15
+                    color: 0xe0f2fe, emissive: 0x7dd3fc, emissiveIntensity: 1.5, roughness: 0.15
                 });
                 const ledBar = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.055, 0.12), ledMat);
                 ledBar.position.set(0, -1.145, 0.45);
                 frontPanelGroup.add(ledBar);
 
-                const underLight = new THREE.PointLight(0x7dd3fc, 0.75, 2.4);
+                const underLight = new THREE.PointLight(0x7dd3fc, 0.85, 2.8);
                 underLight.position.set(0, -1.23, 0.56);
                 frontPanelGroup.add(underLight);
 
-                // =========================================================================
-                // CUSTOM OBSIDIAN ESP32 SYSTEM PCB MATCHING SIMULATION LAYOUT (EXPLODED VIEW)
-                // =========================================================================
-                function makePcbSilkscreenTexture() {
-                    const c = document.createElement('canvas');
-                    c.width = 1024; c.height = 1120;
-                    const ctx = c.getContext('2d');
-
-                    // Obsidian-slate PCB solder mask matching #pcb-mask gradient in simulation SVG
-                    const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
-                    grad.addColorStop(0, '#0f172a');
-                    grad.addColorStop(0.55, '#0b1120');
-                    grad.addColorStop(1, '#070b14');
-                    ctx.fillStyle = grad;
-                    ctx.fillRect(0, 0, c.width, c.height);
-
-                    // Subtle cyan outer silkscreen perimeter frame
-                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.34)';
-                    ctx.lineWidth = 4;
-                    ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
-
-                    // Color-coded copper traces matching simulation PCB pin-for-pin
-                    const drawTrace = (color, width, pts) => {
-                        ctx.strokeStyle = color;
-                        ctx.lineWidth = width;
-                        ctx.lineCap = 'round';
-                        ctx.lineJoin = 'round';
-                        ctx.beginPath();
-                        pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-                        ctx.stroke();
-                    };
-
-                    // MQ-135 AO -> VP(G36), GND, 5V outer rails (Top-Right sensor footprint -> ESP32)
-                    drawTrace('#34d399', 8, [[760, 170], [680, 260], [680, 410], [600, 410]]);
-                    drawTrace('#f59e0b', 7, [[424, 710], [110, 710], [110, 140], [690, 140]]);
-                    drawTrace('#64748b', 6, [[600, 680], [920, 680], [920, 195], [790, 195]]);
-
-                    // Active Buzzer + -> G32, - -> GND (Bottom-Left)
-                    drawTrace('#f87171', 8, [[424, 520], [310, 520], [260, 580], [260, 790]]);
-                    drawTrace('#64748b', 6, [[295, 815], [375, 815], [424, 680]]);
-
-                    // OLED I2C SCL(G22), SDA(G21), GND, 3V3 (I2C bus)
-                    drawTrace('#38bdf8', 8, [[600, 430], [720, 430], [780, 360], [780, 290]]);
-                    drawTrace('#38bdf8', 8, [[600, 485], [740, 485], [815, 410], [815, 290]]);
-                    drawTrace('#f59e0b', 7, [[600, 715], [860, 715], [860, 320]]);
-
-                    // DHT22 DAT -> G26, 3V3, GND (DHT22 header -> ESP32 GPIO 26)
-                    drawTrace('#34d399', 8, [[424, 580], [340, 580], [250, 470], [250, 220]]);
-                    drawTrace('#f59e0b', 7, [[215, 220], [140, 220], [140, 960], [740, 960], [740, 860]]);
-                    drawTrace('#64748b', 6, [[285, 220], [285, 340], [424, 340]]);
-
-                    // Modular Silkscreen Outlines matching Simulation Cards
-                    const drawCard = (x, y, w, h, title, sub, accent) => {
-                        ctx.fillStyle = 'rgba(30, 41, 59, 0.72)';
-                        ctx.strokeStyle = accent;
-                        ctx.lineWidth = 3;
-                        ctx.fillRect(x, y, w, h);
-                        ctx.strokeRect(x, y, w, h);
-                        ctx.fillStyle = '#e2e8f0';
-                        ctx.font = '800 22px "JetBrains Mono", monospace';
-                        ctx.textAlign = 'center';
-                        ctx.fillText(title, x + w / 2, y + 36);
-                        ctx.fillStyle = '#94a3b8';
-                        ctx.font = '700 15px "JetBrains Mono", monospace';
-                        ctx.fillText(sub, x + w / 2, y + h - 18);
-                    };
-
-                    drawCard(76, 96, 300, 178, 'DHT22 HEADER', 'G26 DAT | 3V3 | GND', '#34d399');
-                    drawCard(648, 96, 300, 178, 'MQ-135 HEADER', 'VP36 AO | 5V | GND', '#f59e0b');
-                    drawCard(76, 750, 300, 220, 'ACTIVE BUZZER', '+ GPIO 32 | - GND', '#f87171');
-                    drawCard(648, 750, 300, 220, 'OLED I2C BUS', 'SCL22 | SDA21 | 3V3', '#38bdf8');
-
-                    // Gold ENIG M3 corner mounting standoffs
-                    [[58, 58], [966, 58], [58, 1062], [966, 1062]].forEach(([gx, gy]) => {
-                        ctx.fillStyle = '#fbbf24';
-                        ctx.beginPath(); ctx.arc(gx, gy, 24, 0, Math.PI * 2); ctx.fill();
-                        ctx.fillStyle = '#070b14';
-                        ctx.beginPath(); ctx.arc(gx, gy, 11, 0, Math.PI * 2); ctx.fill();
-                    });
-
-                    // Board Title Silkscreen matching Simulation PCB
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.font = '700 24px "JetBrains Mono", monospace';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('SEMS-ESP32 SYSTEM PCB • REV 2.4', 512, 1054);
-
-                    const tex = new THREE.CanvasTexture(c);
-                    tex.encoding = THREE.sRGBEncoding;
-                    tex.anisotropy = 4;
-                    return tex;
-                }
-
-                // Obsidian PCB Slab + Dedicated 1:1 Front & Back Silkscreen UV Planes (Zero UV Tiling)
+                // =====================================================================
+                // 4. INTERNAL CARRIER + REALISTIC ESP32-WROOM-32UE DEVKIT (PICTURE #1)
+                // =====================================================================
                 const pcbShape = roundedRectShape(1.66, 1.82, 0.08);
-                const pcbGeo = new THREE.ExtrudeGeometry(pcbShape, {
-                    depth: 0.048, bevelEnabled: false, curveSegments: 12
-                });
+                const pcbGeo = new THREE.ExtrudeGeometry(pcbShape, { depth: 0.045, bevelEnabled: false, curveSegments: 12 });
                 pcbGeo.center();
-                const pcbBodyMat = new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.42, metalness: 0.25 });
-                const pcbBoard = new THREE.Mesh(pcbGeo, pcbBodyMat);
-                pcbBoard.position.z = -0.06;
-                pcbBoard.castShadow = true;
+                const pcbBoard = new THREE.Mesh(
+                    pcbGeo,
+                    new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.42, metalness: 0.25 })
+                );
+                pcbBoard.position.z = -0.08;
                 innerPcbGroup.add(pcbBoard);
 
-                const pcbArtTex = makePcbSilkscreenTexture();
-                const pcbArtMat = new THREE.MeshStandardMaterial({ map: pcbArtTex, roughness: 0.34, metalness: 0.18 });
+                const pcbArtMat = new THREE.MeshStandardMaterial({ map: makePcbSilkscreenTexture(), roughness: 0.34, metalness: 0.18 });
                 const pcbFrontFace = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 1.78), pcbArtMat);
-                pcbFrontFace.position.z = -0.034;
+                pcbFrontFace.position.z = -0.056;
                 innerPcbGroup.add(pcbFrontFace);
 
-                const pcbBackFace = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 1.78), pcbArtMat);
-                pcbBackFace.position.z = -0.086;
-                pcbBackFace.rotation.y = Math.PI;
-                innerPcbGroup.add(pcbBackFace);
+                // Matte Black 30-Pin ESP32-WROOM-32UE DevKit matching Picture #1
+                const espGroup = new THREE.Group();
+                espGroup.position.set(0, -0.02, 0.02);
+                innerPcbGroup.add(espGroup);
 
-                // Central 30-Pin ESP32 DevKit Module matching Simulation Center ESP32
-                const espBase = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.64, 0.96, 0.05),
-                    new THREE.MeshStandardMaterial({ color: 0x070b14, roughness: 0.4, metalness: 0.22 })
+                const espPcbBody = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.74, 1.12, 0.048),
+                    new THREE.MeshStandardMaterial({ color: 0x111318, roughness: 0.45, metalness: 0.2 })
                 );
-                espBase.position.set(0, -0.02, -0.005);
-                innerPcbGroup.add(espBase);
+                espGroup.add(espPcbBody);
 
-                // Brushed Titanium ESP-WROOM-32 Shield Can
+                const espTopArt = new THREE.Mesh(
+                    new THREE.PlaneGeometry(0.73, 1.11),
+                    new THREE.MeshStandardMaterial({ map: makeEsp32DevkitTexture(), roughness: 0.38, metalness: 0.15 })
+                );
+                espTopArt.position.z = 0.025;
+                espGroup.add(espTopArt);
+
+                // Stamped Silver ESPRESSIF ESP32-WROOM-32UE RF Shield + QR Matrix
+                const espShieldMat = new THREE.MeshStandardMaterial({ color: 0xdbe2ea, metalness: 0.85, roughness: 0.22 });
                 const espShield = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.44, 0.52, 0.075),
-                    new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.88, roughness: 0.22 })
+                    new THREE.BoxGeometry(0.50, 0.50, 0.068),
+                    [espShieldMat, espShieldMat, espShieldMat, espShieldMat,
+                     new THREE.MeshStandardMaterial({ map: makeEspShieldTexture(), metalness: 0.65, roughness: 0.25 }),
+                     espShieldMat]
                 );
-                espShield.position.set(0, 0.08, 0.048);
-                innerPcbGroup.add(espShield);
+                espShield.position.set(-0.02, 0.24, 0.056);
+                espGroup.add(espShield);
 
-                // Gold PCB Meander Antenna + USB Micro/Type-C Bridge at bottom
-                const espAnt = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.015), brassMat);
-                espAnt.position.set(0, 0.42, 0.028);
-                innerPcbGroup.add(espAnt);
+                // Gold U.FL IPEX Coax Antenna Socket (Top-Right of WROOM-32UE)
+                const ipexPad = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.095, 0.018), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.3 }));
+                ipexPad.position.set(0.17, 0.46, 0.034);
+                const ipexRing = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.028, 18), brassMat);
+                ipexRing.rotation.x = Math.PI / 2;
+                ipexRing.position.set(0.17, 0.46, 0.046);
+                espGroup.add(ipexPad, ipexRing);
 
-                const espUsb = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.24, 0.14, 0.06),
-                    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.25 })
-                );
-                espUsb.position.set(0, -0.45, 0.042);
-                innerPcbGroup.add(espUsb);
+                // AMS1117 Regulator + CP2102 UART IC + EN/Boot Tactile Buttons + Overhanging Micro-USB
+                const icMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.4, metalness: 0.2 });
+                const ams1117 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.20, 0.038), icMat);
+                ams1117.position.set(0.0, -0.10, 0.042);
+                const cp2102 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 0.032), icMat);
+                cp2102.position.set(0.0, -0.31, 0.040);
+                espGroup.add(ams1117, cp2102);
 
-                // Dual 15-pin gold header rails along left & right edges of ESP32
-                const pinGeo = new THREE.BoxGeometry(0.024, 0.024, 0.07);
-                [-0.275, 0.275].forEach(px => {
+                const silverUsbMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.88, roughness: 0.2 });
+                [-0.20, 0.20].forEach(bx => {
+                    const btnBase = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.11, 0.035), silverUsbMat);
+                    btnBase.position.set(bx, -0.45, 0.042);
+                    const btnCap = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.048, 14), icMat);
+                    btnCap.rotation.x = Math.PI / 2;
+                    btnCap.position.set(bx, -0.45, 0.048);
+                    espGroup.add(btnBase, btnCap);
+                });
+
+                const espUsb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.068), silverUsbMat);
+                espUsb.position.set(0, -0.52, 0.054);
+                espGroup.add(espUsb);
+
+                // 2x15 Gold Header Pins on ESP32-WROOM-32UE
+                const pinGeo = new THREE.BoxGeometry(0.024, 0.024, 0.09);
+                [-0.335, 0.335].forEach(px => {
                     for (let p = 0; p < 15; p++) {
                         const hp = new THREE.Mesh(pinGeo, brassMat);
-                        hp.position.set(px, -0.37 + p * 0.052, 0.032);
-                        innerPcbGroup.add(hp);
+                        hp.position.set(px, -0.49 + p * 0.07, 0.0);
+                        espGroup.add(hp);
                     }
                 });
 
-                // Top Sensor Header Sockets aligned directly under DHT22 & MQ-135
-                const headerMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.6 });
-                const dhtSocketInt = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.12, 0.18), headerMat);
-                dhtSocketInt.position.set(-0.46, 0.78, 0.02);
-                innerPcbGroup.add(dhtSocketInt);
+                // ESP32 Onboard Red PWR & Cyan Wi-Fi Status LEDs
+                const espPwrLed = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.024, 0.024), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+                espPwrLed.position.set(-0.18, -0.28, 0.038);
+                const espWifiLedMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+                const espWifiLed = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.024, 0.024), espWifiLedMat);
+                espWifiLed.position.set(0.18, -0.28, 0.038);
+                espGroup.add(espPwrLed, espWifiLed);
 
-                const mqSocketInt = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.12, 24), headerMat);
-                mqSocketInt.position.set(0.49, 0.78, 0.02);
-                innerPcbGroup.add(mqSocketInt);
-
-                // Bottom-Left Active Buzzer cylinder & Bottom-Right 4-Pin OLED I2C Header
+                // Active Piezo Buzzer Cylinder + SMD Alarm LED on Lower-Left of Carrier PCB
                 const intBuzBody = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.17, 0.17, 0.12, 24),
-                    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45, metalness: 0.2 })
+                    new THREE.CylinderGeometry(0.18, 0.18, 0.14, 28),
+                    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.2 })
                 );
                 intBuzBody.rotation.x = Math.PI / 2;
-                intBuzBody.position.set(-0.46, -0.52, 0.03);
+                intBuzBody.position.set(-0.52, -0.56, 0.02);
                 innerPcbGroup.add(intBuzBody);
 
                 const intBuzRing = new THREE.Mesh(
-                    new THREE.RingGeometry(0.035, 0.065, 20),
-                    new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide })
+                    new THREE.RingGeometry(0.035, 0.07, 20),
+                    new THREE.MeshBasicMaterial({ color: 0x94a3b8, side: THREE.DoubleSide })
                 );
-                intBuzRing.position.set(-0.46, -0.52, 0.092);
+                intBuzRing.position.set(-0.52, -0.56, 0.092);
                 innerPcbGroup.add(intBuzRing);
 
-                const oledHdr = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.10, 0.10), headerMat);
-                oledHdr.position.set(0.48, -0.52, 0.02);
-                innerPcbGroup.add(oledHdr);
-
-                // Electrolytic Power Capacitor + SMD Status LED synced with alarm
-                const capBody = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.07, 0.07, 0.15, 18),
-                    new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.65, roughness: 0.3 })
-                );
-                capBody.rotation.x = Math.PI / 2;
-                capBody.position.set(0.48, -0.14, 0.045);
-                innerPcbGroup.add(capBody);
-
                 const pcbStatusLedMat = new THREE.MeshStandardMaterial({
-                    color: 0x34d399,
-                    emissive: 0x10b981,
-                    emissiveIntensity: 1.7
+                    color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 1.8
                 });
-                const pcbStatusLed = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 14), pcbStatusLedMat);
-                pcbStatusLed.position.set(-0.46, -0.16, 0.01);
+                const pcbStatusLed = new THREE.Mesh(new THREE.SphereGeometry(0.046, 14, 14), pcbStatusLedMat);
+                pcbStatusLed.position.set(-0.52, -0.26, 0.0);
                 innerPcbGroup.add(pcbStatusLed);
 
-                // ESP32 Onboard PWR Red LED & Blue Wi-Fi LED matching simulation SVG
-                const espPwrLed = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.022, 0.02), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
-                espPwrLed.position.set(-0.18, -0.34, 0.032);
-                const espWifiLed = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.022, 0.02), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-                espWifiLed.position.set(0.18, -0.34, 0.032);
-                innerPcbGroup.add(espPwrLed, espWifiLed);
-
-                // Subtle Cyan CAD Explode Alignment Guide Lines (Fade in when Exploded)
-                const guidePoints = new Float32Array([
-                    // Front screw assembly lines
-                    -0.84, -0.92, -0.45, -0.84, -0.92, 2.25,
-                    0.84, -0.92, -0.45, 0.84, -0.92, 2.25,
-                    // Sensor top vertical axis lines
-                    -0.46, 0.82, 0.02, -0.46, 2.35, 0.02,
-                    0.49, 0.82, 0.02, 0.49, 2.28, 0.02
-                ]);
-                const guideGeo = new THREE.BufferGeometry();
-                guideGeo.setAttribute('position', new THREE.BufferAttribute(guidePoints, 3));
-                const guideMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
-                const guideLines = new THREE.LineSegments(guideGeo, guideMat);
-                productGroup.add(guideLines);
-
-                // 7. TOP-LEFT 3D SENSOR: Authentic Cream AM2302 / DHT22 Module
+                // =====================================================================
+                // 5. TOP-LEFT SENSOR: RED PCB AM2302 / DHT22 MODULE (PICTURE #2)
+                // =====================================================================
                 const dhtGroup = new THREE.Group();
                 dhtGroup.position.set(-0.46, 1.15, 0.02);
                 productGroup.add(dhtGroup);
 
                 const darkMat = new THREE.MeshStandardMaterial({ color: 0x161b22, roughness: 0.65, metalness: 0.2 });
-                const creamMat = new THREE.MeshStandardMaterial({ color: 0xebe2cc, roughness: 0.46, metalness: 0.04 });
+                const whiteSensorMat = new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.38, metalness: 0.04 });
 
-                // Dark socket collar + 4 pins
-                const dhtSocket = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.05, 0.24), darkMat);
+                const dhtRedPcb = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.56, 0.86, 0.034),
+                    new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.42, metalness: 0.15 })
+                );
+                dhtRedPcb.position.set(0, 0.04, -0.07);
+                dhtGroup.add(dhtRedPcb);
+
+                const dhtRedArt = new THREE.Mesh(
+                    new THREE.PlaneGeometry(0.55, 0.85),
+                    new THREE.MeshStandardMaterial({ map: makeDhtRedPcbTexture(), roughness: 0.38 })
+                );
+                dhtRedArt.position.set(0, 0.04, -0.051);
+                dhtGroup.add(dhtRedArt);
+
+                [-0.10, 0, 0.10].forEach(px => {
+                    const mPin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.20, 8), silverUsbMat);
+                    mPin.position.set(px, -0.44, -0.04);
+                    dhtGroup.add(mPin);
+                });
+
+                const dhtSocket = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.05, 0.26), darkMat);
                 dhtSocket.position.y = 0.025;
                 dhtGroup.add(dhtSocket);
+
                 [-0.135, -0.045, 0.045, 0.135].forEach(px => {
-                    const pin = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.13, 0.032), darkMat);
-                    pin.position.set(px, 0.09, 0);
-                    dhtGroup.add(pin);
+                    const lead = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.15, 0.024), silverUsbMat);
+                    lead.position.set(px, 0.08, 0.02);
+                    dhtGroup.add(lead);
                 });
 
-                // Cream plastic main housing with beveled top edge
-                const dhtBodyGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.54, 0.56, 0.04), {
-                    depth: 0.24, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3
+                const dhtBodyGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.52, 0.58, 0.04), {
+                    depth: 0.22, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3
                 });
                 dhtBodyGeo.center();
-                const dhtBody = new THREE.Mesh(dhtBodyGeo, creamMat);
-                dhtBody.position.y = 0.43;
-                dhtBody.castShadow = true;
+                const dhtBody = new THREE.Mesh(dhtBodyGeo, whiteSensorMat);
+                dhtBody.position.set(0, 0.44, 0.03);
                 dhtGroup.add(dhtBody);
 
-                // Front & Back ventilation grid cutouts (3 cols x 4 rows)
-                const holeMat = new THREE.MeshBasicMaterial({ color: 0x2c3036 });
+                const holeMat = new THREE.MeshBasicMaterial({ color: 0x262930 });
                 for (let r = 0; r < 4; r++) {
-                    for (let c = 0; c < 3; c++) {
-                        [-0.143, 0.143].forEach(hz => {
-                            const hole = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.068, 0.012), holeMat);
-                            hole.position.set((c - 1) * 0.135, 0.28 + r * 0.102, hz);
+                    for (let c = 0; c < 4; c++) {
+                        [-0.103, 0.163].forEach(hz => {
+                            const hole = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.068, 0.012), holeMat);
+                            hole.position.set(-0.15 + c * 0.10, 0.29 + r * 0.102, hz);
                             dhtGroup.add(hole);
                         });
                     }
                 }
-                // Top mounting flange tab + center circular mounting hole
-                const lug = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.15, 0.11), creamMat);
-                lug.position.y = 0.77;
-                lug.castShadow = true;
-                dhtGroup.add(lug);
-                const lugHole = new THREE.Mesh(
-                    new THREE.CylinderGeometry(0.042, 0.042, 0.118, 20),
-                    holeMat
-                );
-                lugHole.rotation.x = Math.PI / 2;
-                lugHole.position.y = 0.775;
-                dhtGroup.add(lugHole);
 
-                // 8. TOP-RIGHT 3D SENSOR: Authentic MQ-135 Stainless Wire-Mesh Cylinder
+                const lug = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.16, 0.09), whiteSensorMat);
+                lug.position.set(0, 0.79, 0.0);
+                const lugHole = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.10, 20), holeMat);
+                lugHole.rotation.x = Math.PI / 2;
+                lugHole.position.set(0, 0.795, 0.0);
+                dhtGroup.add(lug, lugHole);
+
+                // =====================================================================
+                // 6. TOP-RIGHT SENSOR: BLUE PCB MQ-135 GAS MODULE (PICTURE #3)
+                // =====================================================================
                 const mqGroup = new THREE.Group();
                 mqGroup.position.set(0.49, 1.15, 0.02);
                 productGroup.add(mqGroup);
 
+                const mqBluePcb = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.60, 0.82, 0.034),
+                    new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.42, metalness: 0.18 })
+                );
+                mqBluePcb.position.set(0, -0.26, -0.07);
+                mqGroup.add(mqBluePcb);
+
+                const mqBlueArt = new THREE.Mesh(
+                    new THREE.PlaneGeometry(0.59, 0.81),
+                    new THREE.MeshStandardMaterial({ map: makeMqBluePcbTexture(), roughness: 0.38 })
+                );
+                mqBlueArt.position.set(0, -0.26, -0.051);
+                mqGroup.add(mqBlueArt);
+
+                const trimPot = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.18, 0.18, 0.11),
+                    new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.4 })
+                );
+                trimPot.position.set(-0.12, -0.46, -0.13);
+                const trimScrew = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.03, 12), brassMat);
+                trimScrew.position.set(-0.18, -0.55, -0.13);
+                mqGroup.add(trimPot, trimScrew);
+
+                [-0.135, -0.045, 0.045, 0.135].forEach(px => {
+                    const mPin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.20, 8), silverUsbMat);
+                    mPin.position.set(px, -0.72, -0.04);
+                    mqGroup.add(mPin);
+                });
+
                 const mqBase = new THREE.Mesh(new THREE.CylinderGeometry(0.285, 0.305, 0.095, 32), darkMat);
                 mqBase.position.y = 0.048;
-                mqBase.castShadow = true;
                 mqGroup.add(mqBase);
 
                 const chromeMat = new THREE.MeshStandardMaterial({ color: 0xdbe2ea, metalness: 0.90, roughness: 0.18 });
-                const mqCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.268, 0.115, 32), chromeMat);
-                mqCollar.position.y = 0.145;
-                mqCollar.castShadow = true;
+                const mqCollarMat = new THREE.MeshStandardMaterial({
+                    map: makeMqCollarTexture(), metalness: 0.82, roughness: 0.20
+                });
+                const mqCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.258, 0.268, 0.125, 32, 1, false), [mqCollarMat, chromeMat, chromeMat]);
+                mqCollar.position.y = 0.15;
                 mqGroup.add(mqCollar);
 
-                const mqRim = new THREE.Mesh(new THREE.CylinderGeometry(0.232, 0.242, 0.045, 32), chromeMat);
-                mqRim.position.y = 0.22;
+                const mqRim = new THREE.Mesh(new THREE.CylinderGeometry(0.232, 0.246, 0.045, 32), chromeMat);
+                mqRim.position.y = 0.228;
                 mqGroup.add(mqRim);
 
                 const meshTex = makeSteelMeshTextures();
                 const wireMeshMat = new THREE.MeshStandardMaterial({
-                    map: meshTex,
-                    bumpMap: meshTex,
-                    bumpScale: 0.015,
-                    color: 0xc8d0da,
-                    metalness: 0.76,
-                    roughness: 0.30
+                    map: meshTex, bumpMap: meshTex, bumpScale: 0.016, color: 0xcbd5e1, metalness: 0.78, roughness: 0.28
                 });
-                const mqCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.215, 0.215, 0.22, 32), wireMeshMat);
-                mqCyl.position.y = 0.35;
-                mqCyl.castShadow = true;
-                mqGroup.add(mqCyl);
-
+                const mqCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.192, 0.222, 0.25, 32), wireMeshMat);
+                mqCyl.position.y = 0.365;
                 const mqDome = new THREE.Mesh(
-                    new THREE.SphereGeometry(0.215, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+                    new THREE.SphereGeometry(0.192, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2),
                     wireMeshMat
                 );
-                mqDome.position.y = 0.458;
-                mqDome.scale.y = 0.52;
-                mqDome.castShadow = true;
-                mqGroup.add(mqDome);
+                mqDome.position.y = 0.488;
+                mqDome.scale.y = 0.46;
+                mqGroup.add(mqCyl, mqDome);
 
-                // Live OLED screen canvas painter + glowing strip updater (uses exact Simulation renderOledCanvas)
+                // =====================================================================
+                // 7. DYNAMIC 3D COLOR-CODED JUMPER WIRES (STRETCHING WITH EXPLODE VIEW)
+                // =====================================================================
+                const WIRE_SPECS = [
+                    { color: 0xef4444, getPts: (zPcb, zFront, yDht, yMq) => [[-0.33, 0.44, zPcb + 0.04], [-0.42, 0.72 + 0.35 * explodeAmt, 0.06], [-0.46, yDht - 0.50, -0.02]] },
+                    { color: 0x10b981, getPts: (zPcb, zFront, yDht, yMq) => [[-0.33, -0.08, zPcb + 0.04], [-0.52, 0.42 + 0.35 * explodeAmt, 0.08], [-0.56, yDht - 0.50, -0.02]] },
+                    { color: 0x475569, getPts: (zPcb, zFront, yDht, yMq) => [[-0.33, -0.42, zPcb + 0.04], [-0.38, 0.28 + 0.30 * explodeAmt, -0.04], [-0.36, yDht - 0.50, -0.02]] },
+                    { color: 0xef4444, getPts: (zPcb, zFront, yDht, yMq) => [[-0.33, -0.49, zPcb + 0.04], [0.16, -0.15 + 0.25 * explodeAmt, 0.10], [0.36, yMq - 0.76, -0.02]] },
+                    { color: 0x34d399, getPts: (zPcb, zFront, yDht, yMq) => [[-0.33, 0.30, zPcb + 0.04], [0.22, 0.58 + 0.35 * explodeAmt, 0.09], [0.62, yMq - 0.76, -0.02]] },
+                    { color: 0x38bdf8, getPts: (zPcb, zFront, yDht, yMq) => [[0.33, 0.30, zPcb + 0.04], [0.38, 0.22, (zPcb + zFront) * 0.52], [0.24, 0.31, zFront + 0.36]] },
+                    { color: 0x7dd3fc, getPts: (zPcb, zFront, yDht, yMq) => [[0.33, 0.09, zPcb + 0.04], [0.44, 0.14, (zPcb + zFront) * 0.52], [0.32, 0.31, zFront + 0.36]] },
+                    { color: 0xf59e0b, getPts: (zPcb, zFront, yDht, yMq) => [[-0.33, 0.44, zPcb + 0.04], [0.18, 0.36, (zPcb + zFront) * 0.50], [0.40, 0.31, zFront + 0.36]] },
+                    { color: 0xfb7185, getPts: (zPcb, zFront, yDht, yMq) => [[-0.33, 0.02, zPcb + 0.04], [-0.46, -0.26, zPcb + 0.11], [-0.52, -0.46, zPcb + 0.05]] }
+                ];
+                const wireMeshes = WIRE_SPECS.map(w => {
+                    const mat = new THREE.MeshStandardMaterial({ color: w.color, roughness: 0.38, metalness: 0.1 });
+                    const m = new THREE.Mesh(new THREE.BufferGeometry(), mat);
+                    wiresGroup.add(m);
+                    return { spec: w, mesh: m };
+                });
+
+                let lastWireAmt = -1;
+                function rebuildWires(amt) {
+                    if (Math.abs(amt - lastWireAmt) < 0.005) return;
+                    lastWireAmt = amt;
+                    const zPcb = 0.08 * amt;
+                    const zFront = 1.35 * amt;
+                    const yDht = 1.15 + 0.92 * amt;
+                    const yMq = 1.15 + 0.88 * amt;
+                    wireMeshes.forEach(({ spec, mesh }) => {
+                        const raw = spec.getPts(zPcb, zFront, yDht, yMq).map(p => new THREE.Vector3(p[0], p[1], p[2]));
+                        const curve = new THREE.CatmullRomCurve3(raw);
+                        const nextGeo = new THREE.TubeGeometry(curve, 18, 0.015, 7, false);
+                        mesh.geometry.dispose();
+                        mesh.geometry = nextGeo;
+                    });
+                }
+                rebuildWires(0);
+
+                // Live Telemetry Sync Hook
                 window.updateProduct3DScreen = (temp, hum, ppm, statusLabel, tone) => {
+                    currentTone = tone || 'normal';
                     renderOledCanvas(oledCanvas);
                     oledTex.needsUpdate = true;
 
-                    // Sync underglow bar, floor light & internal PCB status LED
                     const hex = tone === 'alert' ? 0xf87171 : (tone === 'caution' ? 0xfbbf24 : 0x7dd3fc);
                     ledMat.emissive.setHex(hex);
                     underLight.color.setHex(hex);
-                    if (pcbStatusLedMat) {
-                        const ledHex = tone === 'alert' ? 0xef4444 : (tone === 'caution' ? 0xf59e0b : 0x10b981);
-                        pcbStatusLedMat.color.setHex(ledHex);
-                        pcbStatusLedMat.emissive.setHex(ledHex);
-                    }
+
+                    const ledHex = tone === 'alert' ? 0xef4444 : (tone === 'caution' ? 0xf59e0b : 0x10b981);
+                    pcbStatusLedMat.color.setHex(ledHex);
+                    pcbStatusLedMat.emissive.setHex(ledHex);
+                    espWifiLedMat.color.setHex(sim.ssid ? 0x38bdf8 : 0x334155);
                 };
-
-                // Initial screen draw
                 window.updateProduct3DScreen(sim.temp, sim.hum, sim.ppm, 'Normal', 'normal');
-
-                // Orbit, Camera Presets & Exploded Assembly State — Auto-Orbit ON at startup!
-                let rx = 0.14, ry = -0.38;
-                let targetRx = null, targetRy = null;
-                let dragging = false, lx = 0, ly = 0, autoSpin = true;
-                let explodeAmt = 0, explodeTarget = 0, buildLoop = false, buildClock = 0;
-
-                const explodeBtn = document.getElementById('p3d-explode-btn');
-                const buildBtn = document.getElementById('p3d-build-btn');
-                const explodeSlider = document.getElementById('p3d-explode-slider');
-                const explodePct = document.getElementById('p3d-explode-pct');
-
-                function updateExplodeUI(amt = explodeTarget) {
-                    const pct = Math.round(amt * 100);
-                    if (explodeSlider && !explodeSlider.matches(':active')) explodeSlider.value = pct;
-                    if (explodePct) explodePct.textContent = `${pct}%`;
-                    if (explodeBtn) {
-                        const open = amt > 0.15;
-                        explodeBtn.textContent = open ? 'Exploded View: ON' : 'Exploded View: OFF';
-                        explodeBtn.className = open
-                            ? 'px-3 py-1.5 rounded-lg border border-sky-400 bg-sky-500 text-slate-950 text-xs font-extrabold shadow transition'
-                            : 'px-3 py-1.5 rounded-lg border border-sky-500/50 bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold hover:bg-sky-500/25 transition';
-                    }
-                    if (buildBtn) {
-                        buildBtn.textContent = buildLoop ? 'Stop Build Anim' : 'Animate Build';
-                        buildBtn.className = buildLoop
-                            ? 'px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-400 text-slate-950 text-xs font-extrabold shadow transition'
-                            : 'px-3 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-500/25 transition';
-                    }
-                }
-
-                function updateSpinBtnUI() {
-                    spinBtn.textContent = `Auto-Orbit: ${autoSpin ? 'ON' : 'OFF'}`;
-                    spinBtn.className = autoSpin
-                        ? 'px-3 py-1.5 rounded-lg border border-emerald-500/60 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-500/30 transition'
-                        : 'px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition';
-                }
-                updateSpinBtnUI();
-                updateExplodeUI(0);
-
-                if (explodeBtn) {
-                    explodeBtn.addEventListener('click', () => {
-                        buildLoop = false;
-                        explodeTarget = explodeTarget > 0.5 ? 0 : 1;
-                        updateExplodeUI(explodeTarget);
-                    });
-                }
-                if (buildBtn) {
-                    buildBtn.addEventListener('click', () => {
-                        buildLoop = !buildLoop;
-                        if (buildLoop) buildClock = -Math.PI / 2;
-                        updateExplodeUI(explodeTarget);
-                    });
-                }
-                if (explodeSlider) {
-                    explodeSlider.addEventListener('input', e => {
-                        buildLoop = false;
-                        explodeTarget = clamp(Number(e.target.value) / 100, 0, 1);
-                        updateExplodeUI(explodeTarget);
-                    });
-                }
-
-                stage.addEventListener('pointerdown', e => {
-                    dragging = true; lx = e.clientX; ly = e.clientY;
-                    targetRx = targetRy = null;
-                    stage.setPointerCapture(e.pointerId);
-                });
-                stage.addEventListener('pointermove', e => {
-                    if (!dragging) return;
-                    ry += (e.clientX - lx) * 0.011;
-                    rx = clamp(rx + (e.clientY - ly) * 0.008, -0.55, 1.05);
-                    lx = e.clientX; ly = e.clientY;
-                });
-                stage.addEventListener('pointerup', () => { dragging = false; });
-                stage.addEventListener('pointercancel', () => { dragging = false; });
-
-                document.querySelectorAll('.p3d-cam').forEach(btn => btn.addEventListener('click', () => {
-                    const [degX, degY] = btn.dataset.cam.split(',').map(Number);
-                    targetRx = clamp((-degX * Math.PI) / 180, -0.55, 1.05);
-                    targetRy = (degY * Math.PI) / 180;
-                    document.querySelectorAll('.p3d-cam').forEach(b => {
-                        const on = b === btn;
-                        b.className = on
-                            ? 'p3d-cam px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 transition'
-                            : 'p3d-cam px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
-                    });
-                }));
-
-                spinBtn.addEventListener('click', () => {
-                    autoSpin = !autoSpin;
-                    targetRx = targetRy = null;
-                    updateSpinBtnUI();
-                });
 
                 function syncSize() {
                     const w = stage.clientWidth, h = stage.clientHeight;
@@ -4328,38 +4623,21 @@ void loop() {
                 syncSize();
 
                 (function animate3D() {
-                    if (targetRx !== null && targetRy !== null) {
-                        rx += (targetRx - rx) * 0.12;
-                        ry += (targetRy - ry) * 0.12;
-                        if (Math.abs(targetRx - rx) < 0.004 && Math.abs(targetRy - ry) < 0.004) {
-                            rx = targetRx; ry = targetRy;
-                            targetRx = targetRy = null;
-                        }
-                    } else if (autoSpin && !dragging) {
-                        ry += 0.0085;
-                    }
+                    stepSharedAnimation();
 
-                    // Continuous animated explode/assemble showcase cycle when buildLoop is active
-                    if (buildLoop) {
-                        buildClock += 0.022;
-                        explodeTarget = clamp(Math.sin(buildClock) * 0.65 + 0.5, 0, 1);
-                        if (explodeSlider) explodeSlider.value = Math.round(explodeTarget * 100);
-                        if (explodePct) explodePct.textContent = `${Math.round(explodeTarget * 100)}%`;
-                    }
-                    explodeAmt += (explodeTarget - explodeAmt) * 0.085;
-
-                    // Apply mechanical separation offsets along assembly axes (bringing internal PCB clearly forward)
                     rearHousingGroup.position.z = -1.25 * explodeAmt;
                     innerPcbGroup.position.z = 0.08 * explodeAmt;
                     frontPanelGroup.position.z = 1.35 * explodeAmt;
-                    frontScrewsGroup.position.z = 1.90 * explodeAmt;
-                    dhtGroup.position.y = 1.15 + 0.88 * explodeAmt;
-                    mqGroup.position.y = 1.15 + 0.82 * explodeAmt;
-                    feetGroup.position.y = -0.32 * explodeAmt;
-                    guideMat.opacity = Math.max(0, (explodeAmt - 0.04) * 0.55);
+                    frontScrewsGroup.position.z = 1.92 * explodeAmt;
+                    dhtGroup.position.y = 1.15 + 0.92 * explodeAmt;
+                    mqGroup.position.y = 1.15 + 0.88 * explodeAmt;
+                    feetGroup.position.y = -0.34 * explodeAmt;
+                    rebuildWires(explodeAmt);
 
-                    camera.position.z = 6.2 + explodeAmt * 1.45;
-                    camera.position.y = 0.35 + explodeAmt * 0.12;
+                    camera.position.z = (6.3 + explodeAmt * 1.45) / zoom;
+                    camera.position.x = -panX;
+                    camera.position.y = 0.22 - panY + explodeAmt * 0.10;
+                    camera.lookAt(-panX, -0.05 - panY, 0);
 
                     productGroup.rotation.x = rx;
                     productGroup.rotation.y = ry;
